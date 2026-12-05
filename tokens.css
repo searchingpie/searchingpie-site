@@ -1,6 +1,6 @@
 /*
   SearchingPie design tokens (SEARCHINGPIE LTD, CRN 16206508)
-  International Air Waybill (IATA AWB) & WCO Customs Clearinghouse Dispatch Ledger.
+  Haneda / Heathrow Architectural Split-Flap Concourse system.
   Static CSS custom properties; every color pair is verified by design/scripts/contrast-check.mjs.
 */
 
@@ -24,53 +24,72 @@
 }
 
 :root {
-  /* ---------- Ground & Ink ---------- */
-  --color-paper: #F3EFE6;         /* Waybill archival paper ground */
-  --color-plate: #FFFFFF;         /* Customs plate white */
-  --color-slate: #E7E2D5;         /* Quiet manifest slate paper */
-  --color-ink: #14171A;           /* Carbon stencil ink */
-  --color-ink-2: #3A4046;         /* Secondary manifest ink */
+  /* ---------- Obsidian Concourse Dark Surfaces ---------- */
+  --color-obsidian: #0B1017;       /* Primary architectural concourse dark field */
+  --color-obsidian-2: #131B26;     /* Elevated console & split-flap housing */
+  --color-obsidian-3: #1A2433;     /* Interactive dark surface & row resting plate */
+  --color-obsidian-edge: #6B7E96;  /* Interactive border edge on dark (4.17:1) */
+  --color-obsidian-hair: rgba(107, 126, 150, 0.34); /* Subtle dark hairline separator */
+  --color-on-dark: #F8FAFC;        /* Primary daylight white ink on obsidian */
+  --color-on-dark-2: #C2D0E0;      /* Cool slate-tinted secondary ink on obsidian */
 
-  /* ---------- Clearinghouse Accents ---------- */
-  --color-navy: #153854;          /* WCO Tariff Navy */
-  --color-navy-fg: #FFFFFF;       /* White text on Tariff Navy */
-  --color-navy-fg-2: #D6E1EB;     /* Secondary text tinted from Tariff Navy */
-  --color-vermilion: #B82918;     /* Customs Clearance Vermilion */
-  --color-vermilion-fg: #FFFFFF;  /* White text on Vermilion */
-  --color-vermilion-fg-2: #FCE1DD;/* Secondary text tinted from Vermilion */
-  --color-amber: #FFC51A;         /* Airwaybill Amber Stamp / Marker (#14171A ink ONLY) */
-  --color-amber-wash: #FFE58F;    /* Highlight sweep background (#14171A ink ONLY) */
+  /* ---------- Cool Porcelain Daylight Surfaces (Zero Warm Cream) ---------- */
+  --color-paper: #F5F7FA;          /* Primary daylight canvas */
+  --color-plate: #FFFFFF;          /* Elevated porcelain ledger surface */
+  --color-slate: #E8EDF4;          /* Cool technical band & rollout comparison fill */
+  --color-ink: #0E1520;            /* Deep concourse ink */
+  --color-ink-2: #334155;          /* Secondary slate ink on daylight surfaces */
 
-  /* ---------- Structural Rules & Dark-Surface Ink ---------- */
-  --color-rule: #14171A;          /* Solid 2px / 3px rules and control borders */
-  --color-line-soft: #B8B2A2;     /* Decorative table hairlines only, never sole control border */
-  --color-on-ink: #FFFFFF;        /* Text on carbon ink plates */
-  --color-on-ink-2: #D4D7DB;      /* Secondary text on carbon ink plates */
+  /* ---------- Signal Accents ---------- */
+  --color-navy: #0F3558;           /* Aerospace Indigo */
+  --color-navy-fg: #FFFFFF;        /* White text on Aerospace Indigo */
+  --color-navy-fg-2: #D4E4F4;      /* Tinted secondary text on Aerospace Indigo */
+
+  --color-vermilion: #A92316;      /* Departure Exception Vermilion */
+  --color-vermilion-fg: #FFFFFF;   /* White text on Vermilion */
+  --color-vermilion-fg-2: #FDE2DF; /* Tinted secondary text on Vermilion */
+
+  --color-amber: #F2B705;          /* Solari Brass-Amber Signal (#0E1520 ink ONLY when background) */
+  --color-amber-wash: #FDF1C2;     /* Highlight sweep wash (#0E1520 ink ONLY) */
+
+  --color-emerald: #0D6B52;        /* Customs Cleared Signal */
+  --color-emerald-fg: #FFFFFF;
+  --color-emerald-soft: #DEF4EC;   /* Positive clearance row tint */
+  --color-emerald-ink: #094D3B;    /* Deep emerald ink on soft wash / porcelain */
+
+  /* ---------- Structural Rules ---------- */
+  --color-rule: #1B2738;           /* Primary daylight control borders & rules */
+  --color-line-soft: #C7D2E0;      /* Decorative hairline dividers on porcelain */
 
   /* ---------- Focus ---------- */
-  --focus-color: #14171A;
-  --focus-color-on-dark: #FFC51A;
+  --focus-color: #0F3558;
+  --focus-color-on-dark: #F2B705;
   --focus-width: 3px;
   --focus-offset: 3px;
 
-  /* ---------- Typography ---------- */
+  /* ---------- Typography Ramp ---------- */
   --font-display: "Overpass", "Atkinson Hyperlegible Next", "Noto Sans", sans-serif;
   --font-body: "Atkinson Hyperlegible Next", "Noto Sans", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --text-xs: 0.875rem;            /* 14px: tabular metadata cells & code codes */
-  --text-sm: 1rem;                /* 16px: secondary labels, nav items */
-  --text-body: 1.0625rem;         /* 17px: reading prose */
-  --text-lead: 1.25rem;           /* 20px: first-viewport mechanism summary */
-  --text-h3: 1.3125rem;           /* 21px: module & card headings */
-  --text-h2: clamp(1.625rem, 2.5vw, 2.125rem);
-  --text-h1: clamp(2.125rem, 3.8vw, 3.25rem);
+  --text-badge: 0.75rem;           /* 12px */
+  --text-caption: 0.8125rem;       /* 13px */
+  --text-xs: 0.875rem;             /* 14px */
+  --text-sm: 0.9375rem;            /* 15px */
+  --text-control: 1rem;            /* 16px */
+  --text-body: 1.0625rem;          /* 17px */
+  --text-lead: 1.125rem;           /* 18px */
+  --text-h3: 1.375rem;             /* 22px (>= 1.29x body) */
+  --text-tier: 1.5rem;             /* 24px */
+  --text-price: 2.25rem;           /* 36px */
+  --text-h2: clamp(1.75rem, 2.5vw, 2.1875rem);
+  --text-h1: clamp(2.125rem, 3.5vw, 3rem);
 
   --leading-body: 1.55;
-  --leading-tight: 1.12;
-  --measure: 68ch;
+  --leading-tight: 1.08;
+  --measure: 66ch;
 
-  /* ---------- Space, Targets, Borders ---------- */
+  /* ---------- Space, Targets, Radii, Elevation ---------- */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -83,14 +102,19 @@
   --target-min: 44px;
   --target-primary: 56px;
 
-  --border-control: 2px;
-  --border-plate: 3px;
   --radius-sharp: 2px;
-  --radius-plate: 4px;
+  --radius-plate: 6px;
   --radius-control: 6px;
 
-  /* ---------- Motion (one authored sweep) ---------- */
+  --shadow-console: 0 24px 64px rgba(4, 8, 15, 0.48), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --shadow-sheet: 0 12px 32px rgba(14, 21, 32, 0.08);
+
+  /* ---------- Motion ---------- */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-sweep: 560ms;
+  --ease-flap: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 240ms;
+  --dur-flap: 220ms;
+  --dur-sweep: 520ms;
   --dur-press: 100ms;
 }
