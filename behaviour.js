@@ -1,10 +1,10 @@
 /*
-  SearchingPie interactive controls (vanilla ES module, zero network calls)
+  SearchingPie interactive controls (vanilla ES module, zero background network calls on load)
   - Concourse multi-zone clock (TYO / LHR) & subtle hero spotlight
   - 3D orthographic Canvas corridor globe (Live Today vs 2026-2027 Vision)
   - Solari split-flap ribbon transitions across manifest tabs and classification sweep
   - 3-tab Cross-Border Operations Console (ArrowLeft / ArrowRight / Home / End + click)
-  - WCO 6-digit classification Solari decode + beam sweep
+  - WCO 6-digit classification Solari decode + beam sweep & user-initiated /api/demo/classify-hs widget
   - PieAgent Voice Mesh EN / JA / ID switcher + Web Audio spectrum visualizer
   - PieSync drift parity probe + Sticky Architecture scope filter & scroll spy
   - Startup B2B USD ($) / GBP (£) switcher with split-flap price flip
@@ -234,6 +234,180 @@ const initClassificationSweep = () => {
         scrambleTimer = null;
       }
       restoreTargets();
+    }
+  });
+};
+
+const HS_LANE_CORRIDORS = {
+  "TYO-LHR": { origin_country: "JP", destination_country: "GB" },
+  "CGK-US": { origin_country: "ID", destination_country: "US" },
+  "TYO-CGK": { origin_country: "JP", destination_country: "ID" },
+};
+
+const initHsClassifier = () => {
+  const form = document.getElementById("hs-classifier-form");
+  const skuInput = document.getElementById("hs-sku-input");
+  const laneSelect = document.getElementById("hs-lane-select");
+  const submitBtn = document.getElementById("hs-classify-btn");
+  const resultCard = document.getElementById("hs-result-card");
+  const outCode = document.getElementById("hs-out-code");
+  const outDesc = document.getElementById("hs-out-desc");
+  const outConf = document.getElementById("hs-out-conf");
+  const outEngine = document.getElementById("hs-out-engine");
+  const outLatency = document.getElementById("hs-out-latency");
+  const outNote = document.getElementById("hs-out-note");
+  const sampleBtns = Array.from(document.querySelectorAll(".hs-sample-btn[data-hs-sku]"));
+
+  if (
+    !form ||
+    !skuInput ||
+    !laneSelect ||
+    !submitBtn ||
+    !resultCard ||
+    !outCode ||
+    !outDesc ||
+    !outConf ||
+    !outEngine ||
+    !outLatency ||
+    !outNote
+  ) {
+    return;
+  }
+
+  sampleBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sampleSku = btn.getAttribute("data-hs-sku") || "";
+      const sampleLane = btn.getAttribute("data-hs-lane") || "TYO-LHR";
+      skuInput.value = sampleSku;
+      if (HS_LANE_CORRIDORS[sampleLane]) {
+        laneSelect.value = sampleLane;
+      }
+      sampleBtns.forEach((other) => {
+        other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+      });
+      resultCard.setAttribute("data-state", "standby");
+      outNote.textContent = "Sample SKU staged. Choose Classify SKU to submit to /api/demo/classify-hs.";
+    });
+  });
+
+  skuInput.addEventListener("input", () => {
+    sampleBtns.forEach((btn) => {
+      const matches = (btn.getAttribute("data-hs-sku") || "") === skuInput.value.trim();
+      btn.setAttribute("aria-pressed", matches ? "true" : "false");
+    });
+  });
+
+  const renderStaticPreviewNotice = (ms) => {
+    resultCard.setAttribute("data-state", "preview");
+    triggerFlap(outCode, "PREVIEW");
+    outDesc.textContent =
+      "Local static preview mode. Live classifier endpoint responds at searchingpie.com/api/demo/classify-hs.";
+    outConf.textContent = "--";
+    outEngine.textContent = "static-preview";
+    outLatency.textContent = `${ms} ms`;
+    outNote.textContent =
+      "Local static server does not host the Cloudflare Worker route; production requests classify via /api/demo/classify-hs.";
+  };
+
+  const renderErrorState = (message, ms) => {
+    resultCard.setAttribute("data-state", "error");
+    outCode.textContent = "ERROR";
+    outDesc.textContent = message;
+    outConf.textContent = "--";
+    outEngine.textContent = "validation";
+    outLatency.textContent = `${ms} ms`;
+    outNote.textContent = "Adjust the SKU title (3 to 240 characters) and submit again.";
+  };
+
+  const renderSuccessState = (data, clientMs) => {
+    const hsCode = typeof data.hs_code === "string" ? data.hs_code : "--.--";
+    const desc = typeof data.english_description === "string" ? data.english_description : "--";
+    const confNum = Number(data.confidence);
+    const confText = Number.isFinite(confNum) ? `${Math.round(confNum * 100)}%` : "--";
+    const engineText = typeof data.engine === "string" ? data.engine : "wco-2022-rules";
+    const serverMs = Number(data.latency_ms);
+    const latencyText = `${Number.isFinite(serverMs) ? Math.round(serverMs) : clientMs} ms`;
+    const chapterText =
+      data.chapter && data.chapter_title ? `Ch. ${data.chapter} (${data.chapter_title}) · ` : "";
+
+    resultCard.setAttribute("data-state", "classified");
+    triggerFlap(outCode, hsCode);
+    outDesc.textContent = desc;
+    outConf.textContent = confText;
+    outEngine.textContent = engineText;
+    outLatency.textContent = latencyText;
+    outNote.textContent = `${chapterText}${data.duty_note || "6-digit WCO HS 2022 match complete."}`;
+  };
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const skuTitle = skuInput.value.trim().replace(/\s+/g, " ");
+    if (skuTitle.length < 3) {
+      renderErrorState("Enter at least 3 characters in the Supplier SKU Title field.", 0);
+      skuInput.focus();
+      return;
+    }
+
+    const corridor = HS_LANE_CORRIDORS[laneSelect.value] || HS_LANE_CORRIDORS["TYO-LHR"];
+    const startedAt = performance.now();
+    const elapsedMs = () => Math.max(1, Math.round(performance.now() - startedAt));
+
+    submitBtn.disabled = true;
+    submitBtn.setAttribute("aria-busy", "true");
+    submitBtn.textContent = "Classifying...";
+
+    try {
+      let response;
+      try {
+        response = await fetch("/api/demo/classify-hs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sku_title: skuTitle,
+            origin_country: corridor.origin_country,
+            destination_country: corridor.destination_country,
+          }),
+        });
+      } catch {
+        renderStaticPreviewNotice(elapsedMs());
+        return;
+      }
+
+      let payload = null;
+      try {
+        const rawText = await response.text();
+        if (rawText) {
+          payload = JSON.parse(rawText);
+        }
+      } catch {
+        payload = null;
+      }
+
+      if (
+        response.status === 404 ||
+        response.status === 405 ||
+        response.status === 501 ||
+        !payload ||
+        typeof payload !== "object"
+      ) {
+        renderStaticPreviewNotice(elapsedMs());
+        return;
+      }
+
+      if (!response.ok || !payload.ok) {
+        const errMsg =
+          typeof payload.error === "string" && payload.error
+            ? payload.error
+            : `Endpoint returned HTTP ${response.status}.`;
+        renderErrorState(errMsg, elapsedMs());
+        return;
+      }
+
+      renderSuccessState(payload, elapsedMs());
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.removeAttribute("aria-busy");
+      submitBtn.textContent = "Classify SKU";
     }
   });
 };
@@ -882,6 +1056,7 @@ initClocks();
 initHeroSpotlight();
 initTabs();
 initClassificationSweep();
+initHsClassifier();
 initVoiceLanguageSwitcher();
 initSyncProbe();
 initCorridorGlobe();

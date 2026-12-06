@@ -9,8 +9,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="art/favicon-64.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="tokens.css?v=20261206d">
-  <link rel="stylesheet" href="app.css?v=20261206e">
-  <script type="module" src="behaviour.js?v=20261206d"></script>
+  <link rel="stylesheet" href="app.css?v=20261206f">
+  <script type="module" src="behaviour.js?v=20261206f"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -280,6 +280,69 @@
               <p class="panel-footnote" id="sweep-readout" aria-live="polite">
                 Sample Japanese purchase lines staged. Run the sweep to match each SKU to its 6-digit WCO HS code.
               </p>
+
+              <div id="hs-live-classifier" class="hs-classifier" aria-label="Live WCO HS6 Classifier">
+                <div class="hs-classifier-head">
+                  <span class="hs-classifier-title mono">LIVE WCO HS6 CLASSIFIER (POST /api/demo/classify-hs)</span>
+                  <span class="hs-classifier-sub mono">WCO 2022 · JP / ID / EN</span>
+                </div>
+
+                <div class="hs-sample-row" role="group" aria-label="Sample SKU presets">
+                  <button type="button" class="hs-sample-btn" data-hs-sku="抹茶セラミックマグ 320ml" data-hs-lane="TYO-LHR" aria-pressed="true">
+                    JP: 抹茶セラミックマグ 320ml
+                  </button>
+                  <button type="button" class="hs-sample-btn" data-hs-sku="Masking Tape Washi Kertas Jepang" data-hs-lane="CGK-US" aria-pressed="false">
+                    ID: Masking Tape Washi Kertas Jepang
+                  </button>
+                  <button type="button" class="hs-sample-btn" data-hs-sku="USB-C GaN 65W Travel Adapter" data-hs-lane="TYO-CGK" aria-pressed="false">
+                    EN: USB-C GaN 65W Travel Adapter
+                  </button>
+                </div>
+
+                <form id="hs-classifier-form" class="hs-classifier-form" novalidate>
+                  <div class="hs-field hs-field-sku">
+                    <label for="hs-sku-input" class="hs-field-label mono">Supplier SKU Title (JP / ID / EN)</label>
+                    <input id="hs-sku-input" name="sku_title" type="text" class="hs-input" maxlength="240" autocomplete="off" placeholder="Enter SKU description (min 3 chars)" value="抹茶セラミックマグ 320ml">
+                  </div>
+                  <div class="hs-field hs-field-lane">
+                    <label for="hs-lane-select" class="hs-field-label mono">Trade Lane</label>
+                    <select id="hs-lane-select" name="lane" class="hs-select">
+                      <option value="TYO-LHR">TYO -&gt; LHR</option>
+                      <option value="CGK-US">CGK -&gt; US</option>
+                      <option value="TYO-CGK">TYO -&gt; CGK</option>
+                    </select>
+                  </div>
+                  <div class="hs-field hs-field-action">
+                    <button type="submit" id="hs-classify-btn" class="hs-submit-btn">Classify SKU</button>
+                  </div>
+                </form>
+
+                <div id="hs-result-card" class="hs-result-card" data-state="standby" aria-live="polite">
+                  <div class="hs-result-grid">
+                    <div class="hs-result-cell">
+                      <span class="hs-result-k mono">HS6 Code</span>
+                      <span id="hs-out-code" class="hs-result-v hs-result-code mono">--.--</span>
+                    </div>
+                    <div class="hs-result-cell hs-result-cell--wide">
+                      <span class="hs-result-k mono">English CIPL Description</span>
+                      <span id="hs-out-desc" class="hs-result-v">Select a sample or type an SKU title, then choose Classify SKU.</span>
+                    </div>
+                    <div class="hs-result-cell">
+                      <span class="hs-result-k mono">Confidence</span>
+                      <span id="hs-out-conf" class="hs-result-v mono">--</span>
+                    </div>
+                    <div class="hs-result-cell">
+                      <span class="hs-result-k mono">Engine</span>
+                      <span id="hs-out-engine" class="hs-result-v mono">STANDBY</span>
+                    </div>
+                    <div class="hs-result-cell">
+                      <span class="hs-result-k mono">Latency</span>
+                      <span id="hs-out-latency" class="hs-result-v mono">-- ms</span>
+                    </div>
+                  </div>
+                  <p id="hs-out-note" class="hs-result-note">Zero background requests run on page load; classification calls /api/demo/classify-hs on submit.</p>
+                </div>
+              </div>
             </div>
 
             <div id="panel-voice" class="manifest-panel" role="tabpanel" aria-labelledby="tab-voice" hidden>
