@@ -10,7 +10,7 @@
   - Startup B2B USD ($) / GBP (£) switcher with split-flap price flip
   - Contact-only 14-day manual-review trial brief drawer (zero automated login)
 */
-import { initCorridorGlobe } from "./globe.js?v=20261206c";
+import { initCorridorGlobe } from "./globe.js?v=20261206d";
 
 const REDUCED_MOTION =
   typeof window !== "undefined" &&
@@ -245,7 +245,7 @@ const VOICE_SAMPLES = {
     query:
       "Order #SYN-8841 cleared London customs two days ago. Has DHL scanned it out for final delivery?",
     reply:
-      "Matched tracking CC410299104ID to DHL Express waybill 7710948210 via dhl_waybill.py. Confirmed out for morning delivery in London SW1.",
+      "Matched tracking CC410299104ID to DHL Express waybill 7710948210 via DHL Waybill Matcher. Confirmed out for morning delivery in London SW1.",
     rollout:
       "Planned UK Sonetel voice callback (ElevenLabs, Deepgram, Cartesia) reads the confirmed DHL delivery window aloud and transfers carrier exceptions directly to ops.",
   },
@@ -450,13 +450,13 @@ const initSyncProbe = () => {
       cell1,
       active
         ? "PARITY VERIFIED: 0 DRIFT (synthetic check)"
-        : "truth_checks.py read-only (BigSeller pushes)"
+        : "PieSync Parity Guard read-only (BigSeller pushes)"
     );
     triggerFlap(
       cell2,
       active
         ? "WORKTREE GATE GREEN: READY TO PROMOTE"
-        : "tokopie_autoheal.py git worktree isolation"
+        : "Isolated Auto-Heal Runner git worktree isolation"
     );
     readout.textContent = active
       ? "Synthetic probe complete: Shopify <-> Shopee SKU ledger parity matched and git worktree verifier gate passed."
@@ -536,27 +536,37 @@ const initCurrencyToggle = () => {
   });
 };
 
+const CONTACT_SCHEME = [71, 75, 67, 70, 94, 69, 16];
+const CONTACT_DEST = [
+  75, 78, 71, 67, 68, 106, 89, 79, 75, 88, 73, 66, 67, 68, 77, 90, 67, 79, 4, 73, 69, 71,
+];
+const decodeContact = (arr) => arr.map((n) => String.fromCharCode(n ^ 42)).join("");
+
 const TIER_MAP = {
   Starter: { tier: "Starter ($29/mo)", skus: "Under 1,000 SKUs" },
   Scale: { tier: "Scale ($99/mo)", skus: "2,500–15,000 SKUs" },
   Enterprise: { tier: "Enterprise (Custom)", skus: "15,000+ SKUs" },
+  General: { tier: "General Inquiry", skus: "Under 1,000 SKUs" },
 };
 
 const initContactDrawer = () => {
   const drawer = document.getElementById("contact-drawer");
   const backdrop = document.getElementById("contact-backdrop");
+  const form = document.getElementById("contact-form");
   const openTriggers = Array.from(document.querySelectorAll("[data-open-contact]"));
   const closeBtn = document.getElementById("contact-close-btn");
   const tierBtns = Array.from(document.querySelectorAll("[data-brief-tier]"));
   const laneBtns = Array.from(document.querySelectorAll("[data-brief-lane]"));
   const skuBtns = Array.from(document.querySelectorAll("[data-brief-skus]"));
+  const hpInput = document.getElementById("brief-website");
+  const nameInput = document.getElementById("brief-name");
+  const emailInput = document.getElementById("brief-email");
   const companyInput = document.getElementById("brief-company");
   const notesInput = document.getElementById("brief-notes");
   const previewEl = document.getElementById("brief-preview");
-  const mailtoLink = document.getElementById("contact-mailto-link");
   const copyBtn = document.getElementById("contact-copy-btn");
   const feedback = document.getElementById("contact-feedback");
-  if (!drawer || !backdrop || !previewEl || !mailtoLink) {
+  if (!drawer || !backdrop || !form || !previewEl) {
     return;
   }
 
@@ -565,22 +575,33 @@ const initContactDrawer = () => {
   let selectedSkus = "Under 1,000 SKUs";
   const selectedLanes = new Set(["JP", "UK"]);
 
+  const setFeedback = (message, ok) => {
+    if (!feedback) return;
+    feedback.hidden = false;
+    feedback.className = `contact-feedback ${ok ? "contact-feedback--ok" : "contact-feedback--error"}`;
+    feedback.textContent = message;
+  };
+
   const buildBrief = () => {
     const lanes = laneBtns
       .map((b) => b.getAttribute("data-brief-lane"))
       .filter((code) => selectedLanes.has(code));
     const laneText = lanes.length ? lanes.join(", ") : "To be confirmed";
+    const senderName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : "Not provided";
+    const senderEmail = emailInput && emailInput.value.trim() ? emailInput.value.trim() : "Not provided";
     const company = companyInput && companyInput.value.trim() ? companyInput.value.trim() : "Not provided";
     const notes = notesInput && notesInput.value.trim()
       ? notesInput.value.trim()
       : "Customs CIPL classification, merchant triage, or stock parity";
 
-    const subject = `SearchingPie 14-Day Free Trial Request - ${selectedTier}`;
+    const subject = `SearchingPie Inquiry - ${selectedTier}`;
     const body = [
       "Hello Jenny Lu and Marcel Yu,",
       "",
-      "I would like to request a manual-review 14-day free trial for SearchingPie.",
+      "I would like to submit an inquiry regarding SearchingPie:",
       "",
+      `Sender Name: ${senderName}`,
+      `Sender Email: ${senderEmail}`,
       `Target Plan: ${selectedTier}`,
       `Active Trade Lanes: ${laneText}`,
       `Approximate Catalog Volume: ${selectedSkus}`,
@@ -590,7 +611,7 @@ const initContactDrawer = () => {
       "Please let us know what sample manifest or corridor details you need for manual review.",
     ].join("\n");
 
-    return { subject, body, summary: body.split("\n").slice(4, 9).join("\n") };
+    return { subject, body, summary: body.split("\n").slice(4, 11).join("\n") };
   };
 
   const syncBrief = () => {
@@ -603,12 +624,8 @@ const initContactDrawer = () => {
     skuBtns.forEach((b) =>
       b.setAttribute("aria-pressed", b.getAttribute("data-brief-skus") === selectedSkus ? "true" : "false")
     );
-    const { subject, body, summary } = buildBrief();
+    const { summary } = buildBrief();
     previewEl.textContent = summary;
-    mailtoLink.setAttribute(
-      "href",
-      `mailto:admin@searchingpie.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    );
   };
 
   const openDrawer = (trigger) => {
@@ -631,6 +648,9 @@ const initContactDrawer = () => {
     drawer.hidden = true;
     backdrop.hidden = true;
     document.body.style.overflow = "";
+    if (typeof window !== "undefined" && window.location.hash === "#contact" && window.history.replaceState) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
     if (lastTrigger && typeof lastTrigger.focus === "function") {
       lastTrigger.focus();
     }
@@ -664,13 +684,45 @@ const initContactDrawer = () => {
       syncBrief();
     })
   );
-  if (companyInput) companyInput.addEventListener("input", syncBrief);
-  if (notesInput) notesInput.addEventListener("input", syncBrief);
+  [nameInput, emailInput, companyInput, notesInput].forEach((inputEl) => {
+    if (inputEl) inputEl.addEventListener("input", syncBrief);
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (hpInput && hpInput.value.trim()) {
+      return;
+    }
+    const nameVal = nameInput ? nameInput.value.trim() : "";
+    const emailVal = emailInput ? emailInput.value.trim() : "";
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+    if (!nameVal) {
+      setFeedback("Please enter your name and a valid work email before submitting.", false);
+      if (nameInput) nameInput.focus();
+      return;
+    }
+    if (!validEmail) {
+      setFeedback("Please enter your name and a valid work email before submitting.", false);
+      if (emailInput) emailInput.focus();
+      return;
+    }
+    const { subject, body } = buildBrief();
+    const targetUrl =
+      `${decodeContact(CONTACT_SCHEME)}${decodeContact(CONTACT_DEST)}` +
+      `?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const link = document.createElement("a");
+    link.href = targetUrl;
+    link.click();
+    setFeedback(
+      "Inquiry ready in your default mail app. Founders review all B2B requests within 1 business day. If no mail app opened, click Copy Formatted Inquiry above.",
+      true
+    );
+  });
 
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
       const { subject, body } = buildBrief();
-      const clipText = `To: admin@searchingpie.com\nSubject: ${subject}\n\n${body}`;
+      const clipText = `Subject: ${subject}\n\n${body}`;
       let copied = false;
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         try {
@@ -695,22 +747,31 @@ const initContactDrawer = () => {
         }
         document.body.removeChild(tmp);
       }
-      if (feedback) {
-        feedback.hidden = false;
-        feedback.className = `contact-feedback ${copied ? "contact-feedback--ok" : "contact-feedback--error"}`;
-        feedback.textContent = copied
-          ? "Inquiry brief copied to clipboard. Paste it into an email to admin@searchingpie.com; founders review all requests within 1 business day."
-          : "Clipboard permission blocked by browser. Click Open Email to admin@searchingpie.com or copy the preview text above.";
-      }
+      setFeedback(
+        copied
+          ? "Formatted inquiry copied to clipboard. Use Submit Inquiry via Mail App to open a pre-addressed message, or paste the summary directly."
+          : "Clipboard permission blocked by browser. Click Submit Inquiry via Mail App or copy the summary preview above.",
+        copied
+      );
     });
+  }
+
+  const checkContactHash = () => {
+    if (typeof window !== "undefined" && window.location.hash === "#contact") {
+      openDrawer(null);
+    }
+  };
+  checkContactHash();
+  if (typeof window !== "undefined") {
+    window.addEventListener("hashchange", checkContactHash);
   }
 
   syncBrief();
 };
 
 const CORRIDOR_DETAILS = {
-  tyo: "TYO · Tokyo Haneda -> Supplier purchase parsing (japan_orders.py), JA-to-EN SKU translation, and 6-digit WCO HS manifest staging.",
-  cgk: "CGK · Jakarta Soekarno-Hatta -> @piebot WhatsApp and Telegram routing, Shopee stock-drift checks (truth_checks.py), and Kurasi shipping PnL.",
+  tyo: "TYO · Tokyo Haneda -> Japan Purchase Parser ingestion, JA-to-EN SKU translation, and 6-digit WCO HS manifest staging.",
+  cgk: "CGK · Jakarta Soekarno-Hatta -> @piebot WhatsApp and Telegram routing, PieSync Parity Guard drift checks, and Landed Freight Margin Ledger.",
   lhr: "LHR · London Heathrow -> SEARCHINGPIE LTD (UK CRN 16206508) destination hub, DHL Express UK SW1 clearance, and Sonetel rollout lane.",
   jfk: "JFK · New York -> USD commercial invoice valuation, US customs HS code validation, and carrier parcel tracking correlation.",
   syd: "SYD · Sydney Kingsford Smith -> AU GST import declaration formatting, multi-warehouse inventory parity checks, and parcel exception alerts.",

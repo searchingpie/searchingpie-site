@@ -23,7 +23,7 @@ Then visit `http://127.0.0.1:8080/`.
 - **Registered Office:** 24-26 Arcadia Avenue, Finchley, London, N3 2JU, United Kingdom
 - **Website:** https://searchingpie.com
 - **LinkedIn:** https://www.linkedin.com/company/searchingpie/
-- **Contact:** admin@searchingpie.com
+- **Contact:** Contact form at https://searchingpie.com/#contact
 
 ## License
 

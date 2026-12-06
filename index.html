@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#0B1017">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="art/favicon-64.png" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="tokens.css?v=20261206c">
-  <link rel="stylesheet" href="app.css?v=20261206c">
-  <script type="module" src="behaviour.js?v=20261206c"></script>
+  <link rel="stylesheet" href="tokens.css?v=20261206d">
+  <link rel="stylesheet" href="app.css?v=20261206d">
+  <script type="module" src="behaviour.js?v=20261206d"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -225,7 +225,7 @@
 
             <div id="panel-customs" class="manifest-panel" role="tabpanel" aria-labelledby="tab-customs">
               <div class="panel-status-bar">
-                <span class="status-tag-live mono">LIVE PRODUCTION (xco_order_creator.py)</span>
+                <span class="status-tag-live mono">LIVE PRODUCTION (PieCustoms Manifest Engine)</span>
                 <button type="button" id="sweep-btn" class="btn-sweep" aria-pressed="false">
                   Run WCO Classification Sweep
                 </button>
@@ -245,7 +245,7 @@
                 <table id="customs-manifest-table" class="manifest-table">
                   <thead>
                     <tr>
-                      <th scope="col">Supplier SKU (orderjapanpie)</th>
+                      <th scope="col">Supplier SKU (Japan Feed)</th>
                       <th scope="col">English CIPL Description</th>
                       <th scope="col">6-digit WCO HS</th>
                       <th scope="col">Declared (JPY / USD)</th>
@@ -299,7 +299,7 @@
                   </div>
                   <div class="voice-row">
                     <span class="voice-tag voice-tag--live">@PIEBOT</span>
-                    <p id="voice-reply-text">Matched tracking CC410299104ID to DHL Express waybill 7710948210 via dhl_waybill.py. Confirmed out for morning delivery in London SW1.</p>
+                    <p id="voice-reply-text">Matched tracking CC410299104ID to DHL Express waybill 7710948210 via DHL Waybill Matcher. Confirmed out for morning delivery in London SW1.</p>
                   </div>
                   <div class="voice-row voice-row--rollout">
                     <span class="voice-tag voice-tag--rollout">ROLLOUT</span>
@@ -339,12 +339,12 @@
                   <tbody>
                     <tr>
                       <td data-label="Check Target">Shopify &lt;-&gt; Shopee SKU Parity</td>
-                      <td class="mono" id="sync-probe-cell-1" data-label="Production Guard">truth_checks.py read-only (BigSeller pushes)</td>
+                      <td class="mono" id="sync-probe-cell-1" data-label="Production Guard">PieSync Parity Guard read-only (BigSeller pushes)</td>
                       <td data-label="Next Stage">Ephemeral E2B / Daytona ERP sandboxes</td>
                     </tr>
                     <tr>
                       <td data-label="Check Target">Worker Repair &amp; Verification</td>
-                      <td class="mono" id="sync-probe-cell-2" data-label="Production Guard">tokopie_autoheal.py git worktree isolation</td>
+                      <td class="mono" id="sync-probe-cell-2" data-label="Production Guard">Isolated Auto-Heal Runner git worktree isolation</td>
                       <td data-label="Next Stage">ClickHouse + Hex + PostHog OLAP pipeline</td>
                     </tr>
                   </tbody>
@@ -464,12 +464,12 @@
                 <span id="globe-telemetry-pill" class="status-tag-live mono">LIVE TODAY</span>
               </div>
               <p id="globe-telemetry-summary" class="globe-telemetry-summary">
-                Supplier purchase parsing (orderjapanpie), JA-to-EN SKU translation, 6-digit WCO HS matching, and verified CIPL workbook exports.
+                Supplier purchase order parsing, JA-to-EN SKU translation, 6-digit WCO HS matching, and verified CIPL workbook exports.
               </p>
               <dl class="globe-spec-list">
                 <div class="globe-spec-row">
                   <dt class="mono">STACK</dt>
-                  <dd id="globe-telemetry-stack" class="mono">PieCustoms HS6 · japan_orders.py · xco_order_creator.py</dd>
+                  <dd id="globe-telemetry-stack" class="mono">PieCustoms Manifest Engine · Japan Purchase Parser</dd>
                 </div>
                 <div class="globe-spec-row">
                   <dt class="mono">LANES</dt>
@@ -542,7 +542,7 @@
                 </button>
               </div>
               <p class="corridor-readout mono" id="corridor-readout" aria-live="polite">
-                TYO · Tokyo Haneda -&gt; Supplier purchase parsing (japan_orders.py), JA-to-EN SKU translation, and 6-digit WCO HS manifest staging.
+                TYO · Tokyo Haneda -&gt; Japan Purchase Parser ingestion, JA-to-EN SKU translation, and 6-digit WCO HS manifest staging.
               </p>
             </div>
 
@@ -676,7 +676,7 @@
               <div class="spec-col spec-col--live" data-scope="live">
                 <span class="spec-heading mono">LIVE PRODUCTION TODAY</span>
                 <p>
-                  <code>xco_order_creator.py</code> parses supplier purchases read-only, translates SKUs, maps 6-digit WCO HS codes, and builds verified CIPL workbooks. Paired with <code>japan_orders.py</code>, <code>dhl_waybill.py</code>, <code>kurasi_ops.py</code>, and <code>cwill_alerts.py</code>.
+                  <strong>PieCustoms Manifest Engine</strong> parses supplier purchases read-only, translates SKUs, maps 6-digit WCO HS codes, and builds verified CIPL workbooks. Paired with <strong>Japan Purchase Parser</strong>, <strong>DHL Waybill Matcher</strong>, <strong>Freight Dispatch Coordinator</strong>, and <strong>Customs Exception Monitor</strong>.
                 </p>
               </div>
               <div class="spec-col spec-col--rollout" data-scope="rollout">
@@ -707,7 +707,7 @@
               <div class="spec-col spec-col--live" data-scope="live">
                 <span class="spec-heading mono">LIVE PRODUCTION TODAY</span>
                 <p>
-                  <code>@piebot</code> WhatsApp and Telegram routing (<code>wa-bridge</code>, <code>tg-bridge</code>), <code>shopee_chat_watch.py</code> missed-chat monitoring, Richpanel MCP ticket workflows, and an active ElevenLabs <code>Creator</code> account. Built strictly for commercial B2B merchant and freight operations.
+                  <strong>@piebot</strong> <strong>WhatsApp &amp; Telegram Bridges</strong> routing, <strong>Marketplace SLA Watcher</strong> missed-chat monitoring, Richpanel MCP ticket workflows, and an active ElevenLabs <strong>Creator</strong> account. Built strictly for commercial B2B merchant and freight operations.
                 </p>
               </div>
               <div class="spec-col spec-col--rollout" data-scope="rollout">
@@ -738,7 +738,7 @@
               <div class="spec-col spec-col--live" data-scope="live">
                 <span class="spec-heading mono">LIVE PRODUCTION TODAY</span>
                 <p>
-                  <code>truth_checks.py</code> runs read-only Shopify &lt;-&gt; Shopee stock drift monitoring while BigSeller pushes (plus Klaviyo and DHL order reconciliation; never queries BigSeller directly). <code>bigseller_ingest.py</code> ingests BigSeller Help Center documentation, <code>tokopie_autoheal.py</code> executes git-worktree-isolated repair cycles behind verifier gates, and <code>kurasi_shipping_pnl_sheet.py</code> + <code>google_ads_ops.py</code> track unit costs.
+                  <strong>PieSync Parity Guard</strong> runs read-only Shopify &lt;-&gt; Shopee stock drift monitoring while BigSeller pushes (plus Klaviyo and DHL order reconciliation; never queries BigSeller directly). <strong>ERP Knowledge Indexer</strong> ingests BigSeller Help Center documentation, <strong>Isolated Auto-Heal Runner</strong> executes git-worktree-isolated repair cycles behind verifier gates, and <strong>Landed Freight Margin Ledger</strong> + <strong>Acquisition Cost Tracker</strong> track unit costs.
                 </p>
               </div>
               <div class="spec-col spec-col--rollout" data-scope="rollout">
@@ -879,7 +879,7 @@
               <li>
                 <span class="mono">01 · CONTACT</span>
                 <strong>Send Your Trade Lanes</strong>
-                Use the trial brief builder or email admin@searchingpie.com with your shipping corridors, approximate SKU count, and target plan.
+                Open the contact form with your shipping corridors, approximate SKU count, and target plan.
               </li>
               <li>
                 <span class="mono">02 · 1 BUSINESS DAY</span>
@@ -898,10 +898,10 @@
                 <span>Prepare Trial Inquiry Brief</span>
                 <svg class="icon" aria-hidden="true"><use href="#sp-arrow-right"></use></svg>
               </button>
-              <a class="trial-direct-link" href="mailto:admin@searchingpie.com?subject=SearchingPie%2014-Day%20Manual-Review%20Free%20Trial">
+              <button type="button" class="trial-direct-link" data-open-contact data-contact-tier="General">
                 <svg class="icon" aria-hidden="true"><use href="#sp-mail"></use></svg>
-                <span>Direct email: admin@searchingpie.com</span>
-              </a>
+                <span>Open General Contact Form</span>
+              </button>
             </div>
           </div>
         </div>
@@ -937,7 +937,7 @@
               Runs daily cross-border merchant operations, UK company governance, supplier logistics, and customs compliance across Asia, UK, and US shipping lanes.
             </p>
             <p class="founder-verify mono">
-              UK Directorate (CRN 16206508) · Corporate verification: admin@searchingpie.com · Company Page: <a href="https://www.linkedin.com/company/searchingpie/" target="_blank" rel="noopener noreferrer">linkedin.com/company/searchingpie</a>
+              UK Directorate (CRN 16206508) · Direct inquiry: <button type="button" class="inline-contact-link" data-open-contact data-contact-tier="General">Contact Desk</button> · Company Page: <a href="https://www.linkedin.com/company/searchingpie/" target="_blank" rel="noopener noreferrer">linkedin.com/company/searchingpie</a>
             </p>
           </article>
 
@@ -951,7 +951,7 @@
               Builds the LLM document-classification pipelines, multilingual chat and voice triage agents, and isolated ERP reconciliation workers.
             </p>
             <p class="founder-verify mono">
-              Engineering &amp; API Lead · Direct corporate contact: admin@searchingpie.com · LinkedIn: <a href="https://www.linkedin.com/in/marcel-yu/" target="_blank" rel="noopener noreferrer">linkedin.com/in/marcel-yu</a> · Company: <a href="https://www.linkedin.com/company/searchingpie/" target="_blank" rel="noopener noreferrer">SearchingPie Ltd</a> · GitHub: <a href="https://github.com/searchingpie" target="_blank" rel="noopener noreferrer">github.com/searchingpie</a>
+              Engineering &amp; API Lead · Direct inquiry: <button type="button" class="inline-contact-link" data-open-contact data-contact-tier="General">Contact Desk</button> · LinkedIn: <a href="https://www.linkedin.com/in/marcel-yu/" target="_blank" rel="noopener noreferrer">linkedin.com/in/marcel-yu</a> · Company: <a href="https://www.linkedin.com/company/searchingpie/" target="_blank" rel="noopener noreferrer">SearchingPie Ltd</a> · GitHub: <a href="https://github.com/searchingpie" target="_blank" rel="noopener noreferrer">github.com/searchingpie</a>
             </p>
           </article>
         </div>
@@ -988,7 +988,7 @@
           <img src="art/medallion-112.png" alt="" width="112" height="112">
         </div>
         <p class="footer-statutory">
-          © 2025–2026 SEARCHINGPIE LTD. Registered in England &amp; Wales (Company No. 16206508). Registered Office: 24-26 Arcadia Avenue, Finchley, London, N3 2JU, United Kingdom. Contact: admin@searchingpie.com
+          © 2025–2026 SEARCHINGPIE LTD. Registered in England &amp; Wales (Company No. 16206508). Registered Office: 24-26 Arcadia Avenue, Finchley, London, N3 2JU, United Kingdom.
         </p>
       </div>
       <ul class="footer-links">
@@ -997,7 +997,7 @@
         <li><a href="https://find-and-update.company-information.service.gov.uk/company/16206508" target="_blank" rel="noopener noreferrer">Companies House CRN 16206508</a></li>
         <li><a href="https://www.linkedin.com/company/searchingpie/" target="_blank" rel="noopener noreferrer">LinkedIn (SearchingPie Ltd)</a></li>
         <li><a href="https://github.com/searchingpie" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="mailto:admin@searchingpie.com">admin@searchingpie.com</a></li>
+        <li><button type="button" class="footer-contact-btn" data-open-contact data-contact-tier="General">Contact Desk</button></li>
       </ul>
     </div>
   </footer>
@@ -1026,74 +1026,95 @@
 
     <div class="drawer-body">
       <p id="contact-intro">
-        No automated signup or login form. Pick your target plan, active corridors, and SKU range below to generate a pre-filled inquiry to admin@searchingpie.com.
+        No automated signup or login form. Complete this contact form to prepare a structured inquiry for manual founder review.
       </p>
 
-      <div class="brief-section">
-        <span class="brief-label mono">1. TARGET PLAN</span>
-        <div class="brief-chip-row" role="group" aria-label="Target plan">
-          <button type="button" class="brief-chip" data-brief-tier="Starter ($29/mo)" aria-pressed="true">Starter ($29/mo)</button>
-          <button type="button" class="brief-chip" data-brief-tier="Scale ($99/mo)" aria-pressed="false">Scale ($99/mo)</button>
-          <button type="button" class="brief-chip" data-brief-tier="Enterprise (Custom)" aria-pressed="false">Enterprise (Custom)</button>
+      <form id="contact-form" novalidate>
+        <div class="hp-field" aria-hidden="true">
+          <label for="brief-website">Company Website</label>
+          <input id="brief-website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
-      </div>
 
-      <div class="brief-section">
-        <span class="brief-label mono">2. ACTIVE TRADE LANES</span>
-        <div class="brief-chip-row" role="group" aria-label="Active trade lanes">
-          <button type="button" class="brief-chip" data-brief-lane="JP" aria-pressed="true">JP</button>
-          <button type="button" class="brief-chip" data-brief-lane="ID" aria-pressed="false">ID</button>
-          <button type="button" class="brief-chip" data-brief-lane="UK" aria-pressed="true">UK</button>
-          <button type="button" class="brief-chip" data-brief-lane="US" aria-pressed="false">US</button>
-          <button type="button" class="brief-chip" data-brief-lane="CA" aria-pressed="false">CA</button>
-          <button type="button" class="brief-chip" data-brief-lane="AU" aria-pressed="false">AU</button>
+        <div class="brief-section">
+          <span class="brief-label mono">1. TARGET PLAN OR INQUIRY</span>
+          <div class="brief-chip-row" role="group" aria-label="Target plan or inquiry">
+            <button type="button" class="brief-chip" data-brief-tier="Starter ($29/mo)" aria-pressed="true">Starter ($29/mo)</button>
+            <button type="button" class="brief-chip" data-brief-tier="Scale ($99/mo)" aria-pressed="false">Scale ($99/mo)</button>
+            <button type="button" class="brief-chip" data-brief-tier="Enterprise (Custom)" aria-pressed="false">Enterprise (Custom)</button>
+            <button type="button" class="brief-chip" data-brief-tier="General Inquiry" aria-pressed="false">General Inquiry</button>
+          </div>
         </div>
-      </div>
 
-      <div class="brief-section">
-        <span class="brief-label mono">3. APPROXIMATE CATALOG VOLUME</span>
-        <div class="brief-chip-row" role="group" aria-label="Approximate catalog volume">
-          <button type="button" class="brief-chip" data-brief-skus="Under 1,000 SKUs" aria-pressed="true">Under 1,000 SKUs</button>
-          <button type="button" class="brief-chip" data-brief-skus="1,000–2,500 SKUs" aria-pressed="false">1,000–2,500 SKUs</button>
-          <button type="button" class="brief-chip" data-brief-skus="2,500–15,000 SKUs" aria-pressed="false">2,500–15,000 SKUs</button>
-          <button type="button" class="brief-chip" data-brief-skus="15,000+ SKUs" aria-pressed="false">15,000+ SKUs</button>
+        <div class="brief-section">
+          <span class="brief-label mono">2. ACTIVE TRADE LANES</span>
+          <div class="brief-chip-row" role="group" aria-label="Active trade lanes">
+            <button type="button" class="brief-chip" data-brief-lane="JP" aria-pressed="true">JP</button>
+            <button type="button" class="brief-chip" data-brief-lane="ID" aria-pressed="false">ID</button>
+            <button type="button" class="brief-chip" data-brief-lane="UK" aria-pressed="true">UK</button>
+            <button type="button" class="brief-chip" data-brief-lane="US" aria-pressed="false">US</button>
+            <button type="button" class="brief-chip" data-brief-lane="CA" aria-pressed="false">CA</button>
+            <button type="button" class="brief-chip" data-brief-lane="AU" aria-pressed="false">AU</button>
+          </div>
         </div>
-      </div>
 
-      <div class="field-group">
-        <label for="brief-company">Company or Dispatch Team (Optional)</label>
-        <input id="brief-company" type="text" class="field-input" autocomplete="organization" placeholder="Example Logistics Ltd">
-      </div>
+        <div class="brief-section">
+          <span class="brief-label mono">3. APPROXIMATE CATALOG VOLUME</span>
+          <div class="brief-chip-row" role="group" aria-label="Approximate catalog volume">
+            <button type="button" class="brief-chip" data-brief-skus="Under 1,000 SKUs" aria-pressed="true">Under 1,000 SKUs</button>
+            <button type="button" class="brief-chip" data-brief-skus="1,000–2,500 SKUs" aria-pressed="false">1,000–2,500 SKUs</button>
+            <button type="button" class="brief-chip" data-brief-skus="2,500–15,000 SKUs" aria-pressed="false">2,500–15,000 SKUs</button>
+            <button type="button" class="brief-chip" data-brief-skus="15,000+ SKUs" aria-pressed="false">15,000+ SKUs</button>
+          </div>
+        </div>
 
-      <div class="field-group">
-        <label for="brief-notes">Workflow Focus (Optional)</label>
-        <textarea id="brief-notes" rows="2" class="field-input field-textarea" placeholder="CIPL customs export, Shopify-Shopee drift checks, or EN/JA/ID triage"></textarea>
-      </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="brief-name">Your Name</label>
+            <input id="brief-name" name="name" type="text" required class="field-input" autocomplete="name" placeholder="Alex Tan">
+          </div>
+          <div class="field-group">
+            <label for="brief-email">Work Email</label>
+            <input id="brief-email" name="email" type="email" required class="field-input" autocomplete="email" placeholder="alex@company.com">
+          </div>
+        </div>
 
-      <div class="brief-section">
-        <span class="brief-label mono">LIVE EMAIL PREVIEW</span>
-        <pre id="brief-preview" class="brief-preview mono">Target Plan: Starter ($29/mo)
+        <div class="field-group">
+          <label for="brief-company">Company or Dispatch Team (Optional)</label>
+          <input id="brief-company" name="company" type="text" class="field-input" autocomplete="organization" placeholder="Example Logistics Ltd">
+        </div>
+
+        <div class="field-group">
+          <label for="brief-notes">Workflow Focus (Optional)</label>
+          <textarea id="brief-notes" name="notes" rows="2" class="field-input field-textarea" placeholder="CIPL customs export, Shopify-Shopee drift checks, or EN/JA/ID triage"></textarea>
+        </div>
+
+        <div class="brief-section">
+          <span class="brief-label mono">INQUIRY SUMMARY PREVIEW</span>
+          <pre id="brief-preview" class="brief-preview mono">Sender Name: Not provided
+Sender Email: Not provided
+Target Plan: Starter ($29/mo)
 Active Trade Lanes: JP, UK
 Approximate Catalog Volume: Under 1,000 SKUs
 Company: Not provided
 Workflow Focus: Customs CIPL classification, merchant triage, or stock parity</pre>
-      </div>
+        </div>
 
-      <div class="drawer-actions">
-        <a id="contact-mailto-link" class="btn-primary btn-drawer-primary" href="mailto:admin@searchingpie.com?subject=SearchingPie%2014-Day%20Free%20Trial%20Request%20-%20Starter%20(%2429%2Fmo)">
-          <svg class="icon" aria-hidden="true"><use href="#sp-mail"></use></svg>
-          <span>Open Email to admin@searchingpie.com</span>
-        </a>
-        <button type="button" id="contact-copy-btn" class="btn-secondary-dark">
-          <svg class="icon" aria-hidden="true"><use href="#sp-copy"></use></svg>
-          <span>Copy Inquiry Brief</span>
-        </button>
-      </div>
+        <div class="drawer-actions">
+          <button type="submit" id="contact-submit-btn" class="btn-primary btn-drawer-primary">
+            <svg class="icon" aria-hidden="true"><use href="#sp-mail"></use></svg>
+            <span>Submit Inquiry via Mail App</span>
+          </button>
+          <button type="button" id="contact-copy-btn" class="btn-secondary-dark">
+            <svg class="icon" aria-hidden="true"><use href="#sp-copy"></use></svg>
+            <span>Copy Formatted Inquiry</span>
+          </button>
+        </div>
+      </form>
 
       <div id="contact-feedback" class="contact-feedback" role="status" aria-live="polite" hidden></div>
 
       <p class="drawer-footnote">
-        Manual B2B review by SEARCHINGPIE LTD (England &amp; Wales CRN 16206508). Registered Office: 24-26 Arcadia Avenue, Finchley, London, N3 2JU. Direct email: <a href="mailto:admin@searchingpie.com">admin@searchingpie.com</a>.
+        Manual B2B review by SEARCHINGPIE LTD (England &amp; Wales CRN 16206508). Registered Office: 24-26 Arcadia Avenue, Finchley, London, N3 2JU. Inquiries are routed through this anti-spam form only.
       </p>
     </div>
   </aside>
