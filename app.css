@@ -710,6 +710,18 @@ article[id] {
   color: var(--color-on-dark-2);
 }
 
+.inspector-founder-link {
+  color: var(--color-on-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--color-amber);
+  text-underline-offset: 3px;
+}
+
+.inspector-founder-link:hover {
+  color: var(--color-amber);
+}
+
 .inspector-link {
   display: inline-flex;
   align-items: center;
@@ -2587,6 +2599,39 @@ article[id] {
   font-family: var(--font-display);
   font-size: var(--text-tier);
   font-weight: 900;
+}
+
+.founder-name-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-navy);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.founder-name-link .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-navy);
+  flex: 0 0 auto;
+}
+
+.founder-name-link:hover {
+  color: var(--color-navy);
+}
+
+.inline-founder-link {
+  color: var(--color-navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.inline-founder-link:hover {
+  color: var(--color-ink);
 }
 
 .founder-badge {
