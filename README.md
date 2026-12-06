@@ -6,8 +6,8 @@ Static corporate web bundle for **SearchingPie** ([https://searchingpie.com](htt
 
 - **Zero external runtime requests:** Plain HTML5, CSS, and vanilla ES modules with zero third-party CDNs or analytics trackers.
 - **Self-hosted typography:** `Overpass` and `Atkinson Hyperlegible Next` (`OFL-1.1`) bundled locally in `fonts/`.
-- **High-contrast Air Waybill aesthetic:** Palette verified across 30 foreground/background contrast pairs at WCAG AA/AAA thresholds.
-- **Interactive modules:** Live/rollout operations manifest tabs (`PieCustoms`, `PieAgent Voice Mesh`, `PieSync`), synthetic WCO HS6 classification sweep, local `EN`/`JA`/`ID` audio triage playback (`audio/`), and `USD`/`GBP` commercial tariff toggle.
+- **High-contrast Air Waybill aesthetic:** Palette verified across 37 foreground/background contrast pairs at WCAG AA/AAA thresholds.
+- **Interactive modules:** Live/rollout operations manifest tabs (`PieCustoms`, `PieAgent Voice Mesh`, `PieSync`), interactive zero-dependency 3D world corridor globe (`globe.js`) comparing Live Today vs 2026-2027 Vision, synthetic WCO HS6 classification sweep, local `EN`/`JA`/`ID` audio triage playback (`audio/`), `USD`/`GBP` startup pricing toggle, and a contact-only 14-day manual-review trial brief builder.
 
 ## Local Preview
 

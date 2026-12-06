@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#0B1017">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="art/favicon-64.png" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="tokens.css?v=20261206b">
-  <link rel="stylesheet" href="app.css?v=20261206b">
-  <script type="module" src="behaviour.js?v=20261206b"></script>
+  <link rel="stylesheet" href="tokens.css?v=20261206c">
+  <link rel="stylesheet" href="app.css?v=20261206c">
+  <script type="module" src="behaviour.js?v=20261206c"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -35,9 +35,17 @@
     <symbol id="sp-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 9h14l-3-3M20 15H6l3 3"/>
     </symbol>
-    <symbol id="sp-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="4.5" y="10.5" width="15" height="10" rx="2"/>
-      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+    <symbol id="sp-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M3 12h18M12 3c2.5 2.4 3.6 5.4 3.6 9s-1.1 6.6-3.6 9c-2.5-2.4-3.6-5.4-3.6-9S9.5 5.4 12 3z"/>
+    </symbol>
+    <symbol id="sp-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2"/>
+      <path d="M3.5 7l8.5 6 8.5-6"/>
+    </symbol>
+    <symbol id="sp-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="11" height="11" rx="2"/>
+      <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>
     </symbol>
     <symbol id="sp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 12.5l4.5 4.5L19 7.5"/>
@@ -75,14 +83,14 @@
       <nav class="nav-group" aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a class="nav-link" href="#console"><span><span class="hide-sm">Operations </span>Console</span></a></li>
-          <li><a class="nav-link" href="#architecture">Architecture</a></li>
-          <li><a class="nav-link" href="#tariff">Tariff</a></li>
-          <li><a class="nav-link" href="#directorate">Directorate</a></li>
+          <li><a class="nav-link" href="#corridors"><span><span class="hide-sm">3D </span>Corridors</span></a></li>
+          <li><a class="nav-link" href="#tariff">Pricing</a></li>
+          <li><a class="nav-link" href="#directorate">Founders</a></li>
         </ul>
       </nav>
-      <button type="button" class="btn-nav-portal" data-open-portal>
-        <svg class="icon" aria-hidden="true"><use href="#sp-lock"></use></svg>
-        <span><span class="hide-sm">Operator </span>Portal<span class="hide-sm"> Sign In</span></span>
+      <button type="button" class="btn-nav-trial" data-open-contact data-contact-tier="Starter">
+        <svg class="icon" aria-hidden="true"><use href="#sp-mail"></use></svg>
+        <span><span class="hide-sm">Request </span>Free Trial</span>
       </button>
     </div>
   </header>
@@ -146,24 +154,49 @@
               We build B2B software that classifies 6-digit WCO customs manifests, routes multilingual merchant support, and catches ERP stock drift for teams shipping between Japan, Indonesia, the UK, US, Canada, and Australia.
             </p>
             <div class="entity-proof">
-              <strong>SEARCHINGPIE LTD</strong> (England &amp; Wales CRN 16206508, incorporated 2025-01-24). Spun out of two years of live cross-border operations running Tokopie (2024 to 2026).
+              <strong>SEARCHINGPIE LTD</strong> (England &amp; Wales CRN 16206508, incorporated 2025-01-24). Built from two years of live cross-border operations running Tokopie (2024 to 2026), now open to external B2B teams via manual founder review.
             </div>
             <div class="hero-actions">
-              <a class="btn-primary" href="mailto:admin@searchingpie.com?subject=SearchingPie%20B2B%20API%20Evaluation%20Request">
-                <span>Request API Access</span>
+              <button type="button" class="btn-primary" data-open-contact data-contact-tier="Starter">
+                <span>Request 14-Day Free Trial</span>
                 <svg class="icon" aria-hidden="true"><use href="#sp-arrow-right"></use></svg>
-              </a>
-              <button type="button" class="btn-ghost-dark" data-open-portal>
-                <svg class="icon" aria-hidden="true"><use href="#sp-lock"></use></svg>
-                <span>Operator Portal Sign In</span>
               </button>
+              <a class="btn-ghost-dark" href="#corridors">
+                <svg class="icon" aria-hidden="true"><use href="#sp-globe"></use></svg>
+                <span>Explore 3D Corridor Map</span>
+              </a>
             </div>
             <p class="hero-subaction">
               <a class="hero-inline-link" href="#tariff">
-                <span>Review Commercial Tariff</span>
+                <span>Startup Plans from $29/mo (Manual Review Only)</span>
                 <svg class="icon" aria-hidden="true"><use href="#sp-arrow-right"></use></svg>
               </a>
             </p>
+
+            <aside class="hero-inspector-plinth" aria-label="SearchingPie cross-border manifest inspector">
+              <div class="inspector-medallion">
+                <svg class="inspector-reticle" viewBox="0 0 180 180" aria-hidden="true" focusable="false">
+                  <circle cx="90" cy="90" r="78" fill="none" stroke="#6B7E96" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 5"/>
+                  <circle cx="90" cy="90" r="58" fill="none" stroke="#0F3558" stroke-opacity="0.65" stroke-width="1"/>
+                  <path d="M16 32V16H32 M148 16H164V32 M164 148V164H148 M32 164H16V148" fill="none" stroke="#F2B705" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="square"/>
+                  <g class="inspector-orbit">
+                    <path d="M90 12 A78 78 0 0 1 168 90" fill="none" stroke="#F2B705" stroke-opacity="0.82" stroke-width="1.75" stroke-linecap="round"/>
+                    <circle cx="168" cy="90" r="3" fill="#F2B705"/>
+                  </g>
+                </svg>
+                <img class="inspector-art" src="art/searchingpie-explorer.webp" alt="Illustrated SearchingPie manifest inspector holding a brass magnifying glass and navy customs ledger" width="480" height="600" decoding="async" fetchpriority="high">
+              </div>
+              <div class="inspector-meta">
+                <span class="inspector-tag mono">HUMAN-VERIFIED MANIFEST DESK</span>
+                <p class="inspector-copy">
+                  Every trial workspace is reviewed directly by founders Jenny Lu and Marcel Yu before credentials are issued.
+                </p>
+                <a class="inspector-link mono" href="#trial">
+                  <span>14-Day Manual-Review Trial</span>
+                  <svg class="icon" aria-hidden="true"><use href="#sp-arrow-right"></use></svg>
+                </a>
+              </div>
+            </aside>
           </div>
 
           <section id="console" class="manifest-plate" aria-label="Clearinghouse Operations Console">
@@ -326,6 +359,133 @@
       </div>
     </section>
 
+    <section id="corridors" class="obsidian-band globe-band" data-globe-mode="live" aria-labelledby="corridors-heading">
+      <div class="container">
+        <div class="globe-header">
+          <div class="section-head section-head--dark">
+            <h2 id="corridors-heading">Global Trade Corridors: Live Network vs. 2026–2027 Vision</h2>
+            <p id="globe-mode-summary">
+              Six active corridors run PieCustoms HS6 staging, @piebot chat triage, and Shopify-to-Shopee read-only parity checks today.
+            </p>
+          </div>
+          <div class="globe-mode-toggle" role="group" aria-label="Corridor timeline view">
+            <button type="button" class="globe-mode-btn" data-set-globe-mode="live" aria-pressed="true">
+              <span>Live Today <span class="hide-sm">(2024–2026)</span></span>
+            </button>
+            <button type="button" class="globe-mode-btn" data-set-globe-mode="vision" aria-pressed="false">
+              <span>2026–2027 Vision</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="globe-grid">
+          <div class="globe-stage-plate">
+            <div class="globe-plate-head">
+              <span class="globe-plate-title mono">ORBITAL DISPATCH RADAR · 3D ORTHOGRAPHIC</span>
+              <span id="globe-mode-badge" class="status-tag-live mono">LIVE TODAY · 6 HUBS</span>
+            </div>
+
+            <div class="globe-canvas-frame">
+              <canvas
+                id="corridor-globe-canvas"
+                class="globe-canvas"
+                role="img"
+                aria-label="Interactive 3D world globe showing SearchingPie active corridors across Tokyo, Jakarta, London, New York, Toronto, and Sydney, with a toggle for 2026 to 2027 expansion hubs."
+              ></canvas>
+              <div class="globe-hud-legend mono" aria-hidden="true">
+                <span class="globe-leg-item"><span class="globe-leg-dot globe-leg-dot--live"></span>Live HS6 / Chat</span>
+                <span class="globe-leg-item"><span class="globe-leg-dot globe-leg-dot--trunk"></span>Active Trunk</span>
+                <span class="globe-leg-item globe-leg-item--vision"><span class="globe-leg-dot globe-leg-dot--voice"></span>Voice Mesh</span>
+                <span class="globe-leg-item globe-leg-item--vision"><span class="globe-leg-dot globe-leg-dot--olap"></span>Sandbox / OLAP</span>
+              </div>
+              <span id="globe-coords" class="globe-coords mono" aria-hidden="true">18°N 112°E · DRAG TO ROTATE</span>
+            </div>
+
+            <div class="globe-plate-foot">
+              <span class="globe-hint mono">Drag globe or select any IATA hub</span>
+              <div class="globe-ctrl-group">
+                <button type="button" id="globe-spin-btn" class="globe-ctrl-btn mono" aria-pressed="false">
+                  Pause Spin
+                </button>
+                <button type="button" id="globe-reset-btn" class="globe-ctrl-btn mono">
+                  Reset View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="globe-dossier-plate" aria-label="Corridor hub telemetry inspector">
+            <div class="globe-metrics" aria-live="polite">
+              <div class="globe-metric-cell">
+                <span class="flap-label">HUBS</span>
+                <span id="globe-metric-hubs" class="globe-metric-val mono">6 ACTIVE</span>
+              </div>
+              <div class="globe-metric-cell">
+                <span class="flap-label">CORRIDORS</span>
+                <span id="globe-metric-lanes" class="globe-metric-val mono">8 LANES</span>
+              </div>
+              <div class="globe-metric-cell">
+                <span class="flap-label">SCOPE</span>
+                <span id="globe-metric-scope" class="globe-metric-val mono">LIVE OPS</span>
+              </div>
+            </div>
+
+            <div class="globe-hub-sections">
+              <div class="globe-hub-group">
+                <span class="globe-group-label mono">LIVE PRODUCTION HUBS (2024–2026)</span>
+                <div class="globe-hub-grid" role="group" aria-label="Live production corridor hubs">
+                  <button type="button" class="globe-hub-chip" data-globe-hub="tyo" aria-pressed="true"><span class="mono">TYO</span><span>Tokyo</span></button>
+                  <button type="button" class="globe-hub-chip" data-globe-hub="cgk" aria-pressed="false"><span class="mono">CGK</span><span>Jakarta</span></button>
+                  <button type="button" class="globe-hub-chip" data-globe-hub="lhr" aria-pressed="false"><span class="mono">LHR</span><span>London</span></button>
+                  <button type="button" class="globe-hub-chip" data-globe-hub="jfk" aria-pressed="false"><span class="mono">JFK</span><span>New York</span></button>
+                  <button type="button" class="globe-hub-chip" data-globe-hub="yyz" aria-pressed="false"><span class="mono">YYZ</span><span>Toronto</span></button>
+                  <button type="button" class="globe-hub-chip" data-globe-hub="syd" aria-pressed="false"><span class="mono">SYD</span><span>Sydney</span></button>
+                </div>
+              </div>
+
+              <div class="globe-hub-group globe-hub-group--vision">
+                <span class="globe-group-label mono">2026–2027 EXPANSION TARGETS</span>
+                <div class="globe-hub-grid" role="group" aria-label="2026 to 2027 expansion hubs">
+                  <button type="button" class="globe-hub-chip globe-hub-chip--vision" data-globe-hub="fra" aria-pressed="false"><span class="mono">FRA</span><span>Frankfurt</span></button>
+                  <button type="button" class="globe-hub-chip globe-hub-chip--vision" data-globe-hub="sin" aria-pressed="false"><span class="mono">SIN</span><span>Singapore</span></button>
+                  <button type="button" class="globe-hub-chip globe-hub-chip--vision" data-globe-hub="icn" aria-pressed="false"><span class="mono">ICN</span><span>Seoul</span></button>
+                  <button type="button" class="globe-hub-chip globe-hub-chip--vision" data-globe-hub="dxb" aria-pressed="false"><span class="mono">DXB</span><span>Dubai</span></button>
+                  <button type="button" class="globe-hub-chip globe-hub-chip--vision" data-globe-hub="lax" aria-pressed="false"><span class="mono">LAX</span><span>Los Angeles</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div id="globe-telemetry" class="globe-telemetry" aria-live="polite">
+              <div class="globe-telemetry-top">
+                <div>
+                  <h3 id="globe-telemetry-title">TYO · Tokyo, Japan</h3>
+                  <p id="globe-telemetry-meta" class="globe-telemetry-meta mono">35.68 N, 139.65 E · APAC ORIGIN</p>
+                </div>
+                <span id="globe-telemetry-pill" class="status-tag-live mono">LIVE TODAY</span>
+              </div>
+              <p id="globe-telemetry-summary" class="globe-telemetry-summary">
+                Supplier purchase parsing (orderjapanpie), JA-to-EN SKU translation, 6-digit WCO HS matching, and verified CIPL workbook exports.
+              </p>
+              <dl class="globe-spec-list">
+                <div class="globe-spec-row">
+                  <dt class="mono">STACK</dt>
+                  <dd id="globe-telemetry-stack" class="mono">PieCustoms HS6 · japan_orders.py · xco_order_creator.py</dd>
+                </div>
+                <div class="globe-spec-row">
+                  <dt class="mono">LANES</dt>
+                  <dd id="globe-telemetry-lanes" class="mono">TYO -&gt; LHR, CGK, JFK, YYZ, SYD</dd>
+                </div>
+                <div class="globe-spec-row">
+                  <dt class="mono">2026–27</dt>
+                  <dd id="globe-telemetry-upgrade">Bedrock &amp; Vertex AI multimodal invoice OCR + Firecrawl customs bulletin checks</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <div class="concourse-divider" aria-hidden="true"></div>
 
     <section class="daylight-band" id="provenance" aria-labelledby="provenance-heading">
@@ -340,11 +500,11 @@
         <div class="provenance-spread">
           <aside class="provenance-art-card" aria-label="Tokopie heritage postal illustration">
             <div class="provenance-card-head">
-              <span class="plate-tag mono">HERITAGE DISPATCH PLATE · TYO -&gt; LHR</span>
+              <span class="plate-tag mono" id="provenance-plate-tag">HERITAGE DISPATCH PLATE · TYO -&gt; LHR</span>
               <svg class="icon postal-mark" aria-hidden="true"><use href="#sp-postal"></use></svg>
             </div>
             <div class="provenance-stage">
-              <img src="art/yubin-postbox.webp" alt="Illustrated red postal pillar box with airmail parcels and paper airplane dispatch route" width="460" height="680">
+              <img id="provenance-plate-img" src="art/yubin-postbox.webp" alt="Illustrated red postal pillar box with airmail parcels and paper airplane dispatch route" width="460" height="680">
             </div>
             <div class="provenance-metrics">
               <div class="pm-cell">
@@ -601,9 +761,9 @@
         <div class="tariff-top-grid">
           <div class="tariff-top-copy">
             <div class="section-head section-head--dark">
-              <h2 id="tariff-heading">Commercial Tariff &amp; Licensing Schedule</h2>
+              <h2 id="tariff-heading">Startup B2B Pricing &amp; Manual-Review Free Trial</h2>
               <p>
-                Monthly B2B plans for cross-border merchants, freight forwarders, and customs ops teams.
+                Straightforward monthly plans built for early-stage cross-border merchants, freight desks, and customs teams. Every Starter and Scale plan starts with a 14-day manual-review free trial before any billing begins.
               </p>
             </div>
 
@@ -613,34 +773,34 @@
                 <button type="button" class="currency-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button>
               </div>
               <p class="tariff-note" id="tariff-currency-note" aria-live="polite">
-                Plans bill in USD ($79/mo Growth, $249/mo Scale). Switch to GBP for indicative UK budgeting.
+                Plans bill in USD ($29/mo Starter, $99/mo Scale) after your 14-day manual-review free trial. Switch to GBP for indicative UK budgeting.
               </p>
             </div>
           </div>
 
-          <aside class="parcel-crest" aria-label="London UK corridor licensing illustration">
+          <aside class="parcel-crest" aria-label="SearchingPie multi-corridor licensing dispatch illustration">
             <div class="parcel-stamp-stage">
-              <img class="parcel-crest-img" src="art/london-dispatch.webp" alt="Illustrated London royal guard wearing a gold P emblem beside a classic red UK telephone box" width="413" height="560">
+              <img class="parcel-crest-img" src="art/concourse-porter.webp" alt="Illustrated SearchingPie bellhop porter in vermilion uniform beside cross-border steamer trunks" width="450" height="600" decoding="async">
             </div>
-            <span class="parcel-crest-tag mono">LONDON UK DESK · USD / GBP SCHEDULE</span>
+            <span class="parcel-crest-tag mono">GLOBAL CORRIDOR DESK · 14-DAY MANUAL TRIAL</span>
           </aside>
         </div>
 
         <div class="tariff-board">
           <article class="tariff-tier">
             <header class="tier-head">
-              <h3>Growth</h3>
-              <p class="tier-price mono" id="price-growth">$79/mo</p>
-              <p class="tier-volume mono">Up to 2,500 active SKUs</p>
+              <h3>Starter</h3>
+              <p class="tier-price mono" id="price-starter">$29/mo</p>
+              <p class="tier-volume mono">Up to 2,500 active SKUs · 14-day free trial</p>
             </header>
             <ul class="tier-features">
-              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Automated 6-digit WCO HS-code classification and CIPL workbook exports</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>50,000 AI agent tokens/day across PieCustoms document pipelines</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Read-only carrier waybill lookup and email merchant support</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Automated 6-digit WCO HS classification and CIPL workbook exports</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>50,000 AI classification tokens/day across PieCustoms document pipelines</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Read-only carrier waybill lookup (DHL / EMS) and direct founder email support</span></li>
             </ul>
-            <a class="btn-secondary-dark" href="mailto:admin@searchingpie.com?subject=Growth%20Plan%20(%2479%2Fmo)%20Onboarding">
-              Request Growth Access
-            </a>
+            <button type="button" class="btn-secondary-dark" data-open-contact data-contact-tier="Starter">
+              Request Starter Trial
+            </button>
           </article>
 
           <article class="tariff-tier tariff-tier--featured">
@@ -649,39 +809,106 @@
                 <h3>Scale</h3>
                 <span class="badge-amber">MULTI-CORRIDOR</span>
               </div>
-              <p class="tier-price mono" id="price-scale">$249/mo</p>
-              <p class="tier-volume mono">Up to 15,000 active SKUs</p>
+              <p class="tier-price mono" id="price-scale">$99/mo</p>
+              <p class="tier-volume mono">Up to 15,000 active SKUs · 14-day free trial</p>
             </header>
             <ul class="tier-features">
-              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Omnichannel WhatsApp, WebChat, and voice-triage queues (EN / JA / ID)</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Multi-marketplace Shopify &lt;-&gt; Shopee stock-drift alerts and order reconciliation</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Dedicated API credentials, audit logging, and landed shipping PnL feeds</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>WhatsApp, Telegram, WebChat, and rollout voice-triage queues (EN / JA / ID)</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Read-only Shopify &lt;-&gt; Shopee stock-drift alerts and order reconciliation</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Provisioned API credentials, audit logging, and landed shipping PnL feeds</span></li>
             </ul>
-            <a class="btn-primary btn-tier-primary" href="mailto:admin@searchingpie.com?subject=Scale%20Plan%20(%24249%2Fmo)%20Onboarding">
-              Request Scale Access
-            </a>
+            <button type="button" class="btn-primary btn-tier-primary" data-open-contact data-contact-tier="Scale">
+              Request Scale Trial
+            </button>
           </article>
 
           <article class="tariff-tier">
             <header class="tier-head">
               <h3>Enterprise</h3>
               <p class="tier-price">Custom</p>
-              <p class="tier-volume mono">Unlimited SKUs &amp; trade corridors</p>
+              <p class="tier-volume mono">Unlimited SKUs &amp; custom trade corridors</p>
             </header>
             <ul class="tier-features">
-              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Dedicated isolated agent sandboxes for proprietary ERP integrations</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Custom customs-broker formats, freight invoice ingestion, and SLA</span></li>
-              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>UK and EU data residency controls with dedicated technical onboarding</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Dedicated isolated agent sandboxes for legacy ERP and broker portals</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>Custom freight-forwarder schemas, invoice ingestion, and written SLA</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#sp-check"></use></svg><span>UK and EU data residency controls with direct founder architecture setup</span></li>
             </ul>
-            <a class="btn-secondary-dark" href="mailto:admin@searchingpie.com?subject=Enterprise%20Architecture%20Inquiry">
-              Contact Directorate
-            </a>
+            <button type="button" class="btn-secondary-dark" data-open-contact data-contact-tier="Enterprise">
+              Contact Founders
+            </button>
           </article>
         </div>
       </div>
     </section>
 
     <div class="concourse-divider" aria-hidden="true"></div>
+
+    <section class="daylight-band trial-band" id="trial" aria-labelledby="trial-heading">
+      <div class="container">
+        <div class="trial-dispatch-plate">
+          <div class="trial-art-col">
+            <div class="trial-stage">
+              <svg class="trial-review-seal" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                <circle cx="48" cy="48" r="43" fill="#0B1017" fill-opacity="0.92" stroke="#0D6B52" stroke-width="2.5"/>
+                <circle cx="48" cy="48" r="36" fill="none" stroke="#F2B705" stroke-width="1.15" stroke-dasharray="3 3"/>
+                <rect x="8" y="38" width="80" height="20" rx="3" fill="#0D6B52" stroke="#F2B705" stroke-width="1.25"/>
+                <path d="M41 24 L45.5 28.5 L55 19" fill="none" stroke="#F2B705" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="48" y="51.5" text-anchor="middle" fill="#FFFFFF" font-family="Overpass,sans-serif" font-size="8.5" font-weight="900" letter-spacing="1.1">MANUAL REVIEW</text>
+                <text x="48" y="72" text-anchor="middle" fill="#F2B705" font-family="ui-monospace,monospace" font-size="7" font-weight="700" letter-spacing="0.6">14D B2B TRIAL</text>
+              </svg>
+              <img class="trial-courier-img" src="art/courier-dispatch.webp" alt="Illustrated SearchingPie postal courier delivering airmail manifests to a wooden Pie dispatch door" width="440" height="660" decoding="async">
+            </div>
+            <span class="trial-stage-caption mono">MANUAL ONBOARDING · 1 BUSINESS DAY REVIEW</span>
+          </div>
+
+          <div class="trial-copy-col">
+            <span class="pill-navy mono">14-DAY MANUAL-REVIEW FREE TRIAL</span>
+            <h2 id="trial-heading">Manual-Review Onboarding (No Self-Serve Signup or Open Login)</h2>
+            <p class="trial-lead">
+              We do not run an automated signup funnel or open login portal. Every B2B trial workspace is reviewed and configured by founders Jenny Lu and Marcel Yu before credentials are issued.
+            </p>
+
+            <svg class="trial-route-track" viewBox="0 0 360 20" aria-hidden="true" focusable="false">
+              <path class="trial-route-line" d="M12 10 H348" fill="none" stroke="#0F3558" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="6 6"/>
+              <circle cx="12" cy="10" r="5" fill="#0F3558"/>
+              <circle cx="180" cy="10" r="5" fill="#F2B705" stroke="#0E1520" stroke-width="1.5"/>
+              <circle cx="348" cy="10" r="5" fill="#0D6B52"/>
+            </svg>
+
+            <ol class="trial-steps">
+              <li>
+                <span class="mono">01 · CONTACT</span>
+                <strong>Send Your Trade Lanes</strong>
+                Use the trial brief builder or email admin@searchingpie.com with your shipping corridors, approximate SKU count, and target plan.
+              </li>
+              <li>
+                <span class="mono">02 · 1 BUSINESS DAY</span>
+                <strong>Founder Manual Review</strong>
+                Jenny Lu and Marcel Yu verify your commercial entity, check manifest or ERP scope, and reply directly within 1 business day.
+              </li>
+              <li>
+                <span class="mono">03 · 14 DAYS AT $0</span>
+                <strong>Guided 14-Day Free Trial</strong>
+                We provision a dedicated sandbox workspace for 14 days with zero upfront card charge. Paid monthly billing starts only if you confirm in writing.
+              </li>
+            </ol>
+
+            <div class="trial-actions">
+              <button type="button" class="btn-primary trial-cta" data-open-contact data-contact-tier="Starter">
+                <span>Prepare Trial Inquiry Brief</span>
+                <svg class="icon" aria-hidden="true"><use href="#sp-arrow-right"></use></svg>
+              </button>
+              <a class="trial-direct-link" href="mailto:admin@searchingpie.com?subject=SearchingPie%2014-Day%20Manual-Review%20Free%20Trial">
+                <svg class="icon" aria-hidden="true"><use href="#sp-mail"></use></svg>
+                <span>Direct email: admin@searchingpie.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="porcelain-divider" aria-hidden="true"></div>
 
     <section class="daylight-band" id="directorate" aria-labelledby="directorate-heading">
       <div class="container">
@@ -692,7 +919,14 @@
           </p>
         </div>
 
-        <div class="directorate-ledger">
+        <div class="directorate-ledger directorate-ledger--with-plate">
+          <div class="directorate-art-cell">
+            <div class="directorate-art-stage">
+              <img src="art/founders-directorate.webp" alt="Illustrated portraits of SearchingPie co-founders Marcel Yu and Jenny Lu with digital tablet and ledger" width="440" height="550" decoding="async">
+            </div>
+            <span class="trial-stage-caption mono">JENNY LU &amp; MARCEL YU · LONDON UK</span>
+          </div>
+
           <article class="founder-entry">
             <div class="founder-head">
               <h3>Jenny Lu</h3>
@@ -768,40 +1002,98 @@
     </div>
   </footer>
 
-  <div id="portal-backdrop" class="drawer-backdrop" hidden></div>
-  <aside id="portal-drawer" class="portal-drawer" role="dialog" aria-modal="true" aria-labelledby="portal-title" hidden>
-    <div class="drawer-header">
+  <div id="contact-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="contact-drawer" class="contact-drawer" role="dialog" aria-modal="true" aria-labelledby="contact-title" aria-describedby="contact-intro" hidden>
+    <div class="drawer-header drawer-header--nocturne">
       <div class="drawer-title-wrap">
-        <div class="drawer-seal" aria-hidden="true">
-          <img src="art/medallion-112.png" alt="" width="112" height="112">
+        <div class="nocturne-stage nocturne-stage--compact" aria-hidden="true">
+          <svg class="nocturne-halo" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#6B7E96" stroke-opacity="0.22" stroke-width="1"/>
+            <circle class="nocturne-arc" cx="100" cy="100" r="74" fill="none" stroke="#F2B705" stroke-opacity="0.58" stroke-width="1.5" stroke-dasharray="44 190" stroke-linecap="round"/>
+            <path d="M100 6V16 M100 184V194 M6 100H16 M184 100H194" fill="none" stroke="#6B7E96" stroke-opacity="0.45" stroke-width="1.25"/>
+          </svg>
+          <img class="nocturne-img" src="art/nocturne-pouch.webp" alt="" width="400" height="400" decoding="async">
         </div>
-        <h2 id="portal-title">Operator Portal Sign In</h2>
+        <div>
+          <span class="drawer-meta-tag mono">MANUAL REVIEW · 14-DAY TRIAL</span>
+          <h2 id="contact-title">Request 14-Day Free Trial</h2>
+        </div>
       </div>
-      <button type="button" id="portal-close-btn" class="btn-close" aria-label="Close Operator Portal Sign In">
+      <button type="button" id="contact-close-btn" class="btn-close" aria-label="Close Trial Inquiry Brief">
         <svg class="icon" aria-hidden="true"><use href="#sp-close"></use></svg>
       </button>
     </div>
+
     <div class="drawer-body">
-      <p>
-        Sign in with your work email and workspace token, or load the read-only demo workspace to test the console.
+      <p id="contact-intro">
+        No automated signup or login form. Pick your target plan, active corridors, and SKU range below to generate a pre-filled inquiry to admin@searchingpie.com.
       </p>
-      <form id="portal-auth-form" novalidate>
-        <div class="field-group">
-          <label for="portal-email">Corporate Work Email</label>
-          <input id="portal-email" name="email" type="email" class="field-input" autocomplete="email" placeholder="ops@searchingpie.com" required>
+
+      <div class="brief-section">
+        <span class="brief-label mono">1. TARGET PLAN</span>
+        <div class="brief-chip-row" role="group" aria-label="Target plan">
+          <button type="button" class="brief-chip" data-brief-tier="Starter ($29/mo)" aria-pressed="true">Starter ($29/mo)</button>
+          <button type="button" class="brief-chip" data-brief-tier="Scale ($99/mo)" aria-pressed="false">Scale ($99/mo)</button>
+          <button type="button" class="brief-chip" data-brief-tier="Enterprise (Custom)" aria-pressed="false">Enterprise (Custom)</button>
         </div>
-        <div class="field-group">
-          <label for="portal-token">Workspace API Key or Access Token</label>
-          <input id="portal-token" name="token" type="password" class="field-input" autocomplete="current-password" placeholder="Enter provisioned token" required>
+      </div>
+
+      <div class="brief-section">
+        <span class="brief-label mono">2. ACTIVE TRADE LANES</span>
+        <div class="brief-chip-row" role="group" aria-label="Active trade lanes">
+          <button type="button" class="brief-chip" data-brief-lane="JP" aria-pressed="true">JP</button>
+          <button type="button" class="brief-chip" data-brief-lane="ID" aria-pressed="false">ID</button>
+          <button type="button" class="brief-chip" data-brief-lane="UK" aria-pressed="true">UK</button>
+          <button type="button" class="brief-chip" data-brief-lane="US" aria-pressed="false">US</button>
+          <button type="button" class="brief-chip" data-brief-lane="CA" aria-pressed="false">CA</button>
+          <button type="button" class="brief-chip" data-brief-lane="AU" aria-pressed="false">AU</button>
         </div>
-        <div class="drawer-actions">
-          <button type="submit" class="btn-primary btn-drawer-primary">Verify Operator Session</button>
-          <button type="button" id="portal-demo-btn" class="btn-secondary-dark">Load Demo Workspace Session</button>
+      </div>
+
+      <div class="brief-section">
+        <span class="brief-label mono">3. APPROXIMATE CATALOG VOLUME</span>
+        <div class="brief-chip-row" role="group" aria-label="Approximate catalog volume">
+          <button type="button" class="brief-chip" data-brief-skus="Under 1,000 SKUs" aria-pressed="true">Under 1,000 SKUs</button>
+          <button type="button" class="brief-chip" data-brief-skus="1,000–2,500 SKUs" aria-pressed="false">1,000–2,500 SKUs</button>
+          <button type="button" class="brief-chip" data-brief-skus="2,500–15,000 SKUs" aria-pressed="false">2,500–15,000 SKUs</button>
+          <button type="button" class="brief-chip" data-brief-skus="15,000+ SKUs" aria-pressed="false">15,000+ SKUs</button>
         </div>
-      </form>
-      <div id="portal-feedback" class="portal-feedback" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="field-group">
+        <label for="brief-company">Company or Dispatch Team (Optional)</label>
+        <input id="brief-company" type="text" class="field-input" autocomplete="organization" placeholder="Example Logistics Ltd">
+      </div>
+
+      <div class="field-group">
+        <label for="brief-notes">Workflow Focus (Optional)</label>
+        <textarea id="brief-notes" rows="2" class="field-input field-textarea" placeholder="CIPL customs export, Shopify-Shopee drift checks, or EN/JA/ID triage"></textarea>
+      </div>
+
+      <div class="brief-section">
+        <span class="brief-label mono">LIVE EMAIL PREVIEW</span>
+        <pre id="brief-preview" class="brief-preview mono">Target Plan: Starter ($29/mo)
+Active Trade Lanes: JP, UK
+Approximate Catalog Volume: Under 1,000 SKUs
+Company: Not provided
+Workflow Focus: Customs CIPL classification, merchant triage, or stock parity</pre>
+      </div>
+
+      <div class="drawer-actions">
+        <a id="contact-mailto-link" class="btn-primary btn-drawer-primary" href="mailto:admin@searchingpie.com?subject=SearchingPie%2014-Day%20Free%20Trial%20Request%20-%20Starter%20(%2429%2Fmo)">
+          <svg class="icon" aria-hidden="true"><use href="#sp-mail"></use></svg>
+          <span>Open Email to admin@searchingpie.com</span>
+        </a>
+        <button type="button" id="contact-copy-btn" class="btn-secondary-dark">
+          <svg class="icon" aria-hidden="true"><use href="#sp-copy"></use></svg>
+          <span>Copy Inquiry Brief</span>
+        </button>
+      </div>
+
+      <div id="contact-feedback" class="contact-feedback" role="status" aria-live="polite" hidden></div>
+
       <p class="drawer-footnote">
-        B2B onboarding and API provisioning for SEARCHINGPIE LTD (UK CRN 16206508): email <a href="mailto:admin@searchingpie.com">admin@searchingpie.com</a>.
+        Manual B2B review by SEARCHINGPIE LTD (England &amp; Wales CRN 16206508). Registered Office: 24-26 Arcadia Avenue, Finchley, London, N3 2JU. Direct email: <a href="mailto:admin@searchingpie.com">admin@searchingpie.com</a>.
       </p>
     </div>
   </aside>

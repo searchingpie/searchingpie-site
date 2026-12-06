@@ -1,14 +1,16 @@
 /*
   SearchingPie interactive controls (vanilla ES module, zero network calls)
-  - Concourse multi-zone clock (TYO / LHR / UTC) & subtle hero spotlight
+  - Concourse multi-zone clock (TYO / LHR) & subtle hero spotlight
+  - 3D orthographic Canvas corridor globe (Live Today vs 2026-2027 Vision)
   - Solari split-flap ribbon transitions across manifest tabs and classification sweep
   - 3-tab Cross-Border Operations Console (ArrowLeft / ArrowRight / Home / End + click)
   - WCO 6-digit classification Solari decode + beam sweep
   - PieAgent Voice Mesh EN / JA / ID switcher + Web Audio spectrum visualizer
   - PieSync drift parity probe + Sticky Architecture scope filter & scroll spy
-  - Commercial Tariff USD ($) / GBP (£) switcher with split-flap price flip
-  - Operator Portal Sign-In drawer with focus restoration & demo sandbox session
+  - Startup B2B USD ($) / GBP (£) switcher with split-flap price flip
+  - Contact-only 14-day manual-review trial brief drawer (zero automated login)
 */
+import { initCorridorGlobe } from "./globe.js?v=20261206c";
 
 const REDUCED_MOTION =
   typeof window !== "undefined" &&
@@ -508,10 +510,10 @@ const initArchitectureExplorer = () => {
 
 const initCurrencyToggle = () => {
   const buttons = Array.from(document.querySelectorAll("[data-currency]"));
-  const growthPrice = document.getElementById("price-growth");
+  const starterPrice = document.getElementById("price-starter");
   const scalePrice = document.getElementById("price-scale");
   const noteEl = document.getElementById("tariff-currency-note");
-  if (!buttons.length || !growthPrice || !scalePrice || !noteEl) return;
+  if (!buttons.length || !starterPrice || !scalePrice || !noteEl) return;
 
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -520,48 +522,109 @@ const initCurrencyToggle = () => {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false")
       );
       if (cur === "GBP") {
-        triggerFlap(growthPrice, "£62/mo");
-        triggerFlap(scalePrice, "£196/mo");
+        triggerFlap(starterPrice, "£23/mo");
+        triggerFlap(scalePrice, "£78/mo");
         noteEl.textContent =
-          "Indicative GBP equivalents shown (£62/mo Growth, £196/mo Scale). Plans bill in USD ($79/mo and $249/mo).";
+          "Indicative GBP equivalents shown (£23/mo Starter, £78/mo Scale). Plans bill in USD ($29/mo and $99/mo) after your 14-day manual-review free trial.";
       } else {
-        triggerFlap(growthPrice, "$79/mo");
-        triggerFlap(scalePrice, "$249/mo");
+        triggerFlap(starterPrice, "$29/mo");
+        triggerFlap(scalePrice, "$99/mo");
         noteEl.textContent =
-          "Plans bill in USD ($79/mo Growth, $249/mo Scale). Switch to GBP for indicative UK budgeting.";
+          "Plans bill in USD ($29/mo Starter, $99/mo Scale) after your 14-day manual-review free trial. Switch to GBP for indicative UK budgeting.";
       }
     });
   });
 };
 
-const initPortalDrawer = () => {
-  const drawer = document.getElementById("portal-drawer");
-  const backdrop = document.getElementById("portal-backdrop");
-  const openTriggers = Array.from(document.querySelectorAll("[data-open-portal]"));
-  const closeBtn = document.getElementById("portal-close-btn");
-  const form = document.getElementById("portal-auth-form");
-  const emailInput = document.getElementById("portal-email");
-  const tokenInput = document.getElementById("portal-token");
-  const demoBtn = document.getElementById("portal-demo-btn");
-  const feedback = document.getElementById("portal-feedback");
-  if (!drawer || !backdrop || !form || !emailInput || !tokenInput || !feedback) {
+const TIER_MAP = {
+  Starter: { tier: "Starter ($29/mo)", skus: "Under 1,000 SKUs" },
+  Scale: { tier: "Scale ($99/mo)", skus: "2,500–15,000 SKUs" },
+  Enterprise: { tier: "Enterprise (Custom)", skus: "15,000+ SKUs" },
+};
+
+const initContactDrawer = () => {
+  const drawer = document.getElementById("contact-drawer");
+  const backdrop = document.getElementById("contact-backdrop");
+  const openTriggers = Array.from(document.querySelectorAll("[data-open-contact]"));
+  const closeBtn = document.getElementById("contact-close-btn");
+  const tierBtns = Array.from(document.querySelectorAll("[data-brief-tier]"));
+  const laneBtns = Array.from(document.querySelectorAll("[data-brief-lane]"));
+  const skuBtns = Array.from(document.querySelectorAll("[data-brief-skus]"));
+  const companyInput = document.getElementById("brief-company");
+  const notesInput = document.getElementById("brief-notes");
+  const previewEl = document.getElementById("brief-preview");
+  const mailtoLink = document.getElementById("contact-mailto-link");
+  const copyBtn = document.getElementById("contact-copy-btn");
+  const feedback = document.getElementById("contact-feedback");
+  if (!drawer || !backdrop || !previewEl || !mailtoLink) {
     return;
   }
 
   let lastTrigger = null;
+  let selectedTier = "Starter ($29/mo)";
+  let selectedSkus = "Under 1,000 SKUs";
+  const selectedLanes = new Set(["JP", "UK"]);
 
-  const setFeedback = (kind, message) => {
-    feedback.hidden = false;
-    feedback.className = `portal-feedback portal-feedback--${kind}`;
-    feedback.textContent = message;
+  const buildBrief = () => {
+    const lanes = laneBtns
+      .map((b) => b.getAttribute("data-brief-lane"))
+      .filter((code) => selectedLanes.has(code));
+    const laneText = lanes.length ? lanes.join(", ") : "To be confirmed";
+    const company = companyInput && companyInput.value.trim() ? companyInput.value.trim() : "Not provided";
+    const notes = notesInput && notesInput.value.trim()
+      ? notesInput.value.trim()
+      : "Customs CIPL classification, merchant triage, or stock parity";
+
+    const subject = `SearchingPie 14-Day Free Trial Request - ${selectedTier}`;
+    const body = [
+      "Hello Jenny Lu and Marcel Yu,",
+      "",
+      "I would like to request a manual-review 14-day free trial for SearchingPie.",
+      "",
+      `Target Plan: ${selectedTier}`,
+      `Active Trade Lanes: ${laneText}`,
+      `Approximate Catalog Volume: ${selectedSkus}`,
+      `Company: ${company}`,
+      `Workflow Focus: ${notes}`,
+      "",
+      "Please let us know what sample manifest or corridor details you need for manual review.",
+    ].join("\n");
+
+    return { subject, body, summary: body.split("\n").slice(4, 9).join("\n") };
+  };
+
+  const syncBrief = () => {
+    tierBtns.forEach((b) =>
+      b.setAttribute("aria-pressed", b.getAttribute("data-brief-tier") === selectedTier ? "true" : "false")
+    );
+    laneBtns.forEach((b) =>
+      b.setAttribute("aria-pressed", selectedLanes.has(b.getAttribute("data-brief-lane")) ? "true" : "false")
+    );
+    skuBtns.forEach((b) =>
+      b.setAttribute("aria-pressed", b.getAttribute("data-brief-skus") === selectedSkus ? "true" : "false")
+    );
+    const { subject, body, summary } = buildBrief();
+    previewEl.textContent = summary;
+    mailtoLink.setAttribute(
+      "href",
+      `mailto:admin@searchingpie.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    );
   };
 
   const openDrawer = (trigger) => {
     lastTrigger = trigger || document.activeElement;
+    const presetKey = trigger && trigger.getAttribute("data-contact-tier");
+    const preset = presetKey && TIER_MAP[presetKey];
+    if (preset) {
+      selectedTier = preset.tier;
+      selectedSkus = preset.skus;
+    }
+    if (feedback) feedback.hidden = true;
+    syncBrief();
     drawer.hidden = false;
     backdrop.hidden = false;
     document.body.style.overflow = "hidden";
-    emailInput.focus();
+    if (closeBtn) closeBtn.focus();
   };
 
   const closeDrawer = () => {
@@ -573,65 +636,76 @@ const initPortalDrawer = () => {
     }
   };
 
-  openTriggers.forEach((btn) =>
-    btn.addEventListener("click", () => openDrawer(btn))
-  );
+  openTriggers.forEach((btn) => btn.addEventListener("click", () => openDrawer(btn)));
   if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
   backdrop.addEventListener("click", closeDrawer);
-
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !drawer.hidden) {
-      closeDrawer();
-    }
+    if (event.key === "Escape" && !drawer.hidden) closeDrawer();
   });
 
-  if (demoBtn) {
-    demoBtn.addEventListener("click", () => {
-      emailInput.value = "ops-demo@searchingpie.com";
-      tokenInput.value = "DEMO-SANDBOX-TOKEN-01";
-      setFeedback(
-        "ok",
-        "Synthetic sandbox preview loaded (ops-demo@searchingpie.com): 6-digit WCO HS classifier and Shopify-Shopee drift checks ready in client preview. For a provisioned B2B API credential, email admin@searchingpie.com."
-      );
+  tierBtns.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      selectedTier = btn.getAttribute("data-brief-tier") || selectedTier;
+      syncBrief();
+    })
+  );
+  laneBtns.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const code = btn.getAttribute("data-brief-lane");
+      if (!code) return;
+      if (selectedLanes.has(code)) selectedLanes.delete(code);
+      else selectedLanes.add(code);
+      syncBrief();
+    })
+  );
+  skuBtns.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      selectedSkus = btn.getAttribute("data-brief-skus") || selectedSkus;
+      syncBrief();
+    })
+  );
+  if (companyInput) companyInput.addEventListener("input", syncBrief);
+  if (notesInput) notesInput.addEventListener("input", syncBrief);
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const { subject, body } = buildBrief();
+      const clipText = `To: admin@searchingpie.com\nSubject: ${subject}\n\n${body}`;
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(clipText);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        const tmp = document.createElement("textarea");
+        tmp.value = clipText;
+        tmp.setAttribute("readonly", "");
+        tmp.style.position = "fixed";
+        tmp.style.left = "-9999px";
+        document.body.appendChild(tmp);
+        tmp.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch {
+          copied = false;
+        }
+        document.body.removeChild(tmp);
+      }
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.className = `contact-feedback ${copied ? "contact-feedback--ok" : "contact-feedback--error"}`;
+        feedback.textContent = copied
+          ? "Inquiry brief copied to clipboard. Paste it into an email to admin@searchingpie.com; founders review all requests within 1 business day."
+          : "Clipboard permission blocked by browser. Click Open Email to admin@searchingpie.com or copy the preview text above.";
+      }
     });
   }
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const email = emailInput.value.trim();
-    const token = tokenInput.value.trim();
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setFeedback(
-        "error",
-        "Enter a valid corporate email address (for example, ops@searchingpie.com)."
-      );
-      emailInput.focus();
-      return;
-    }
-
-    if (!token || token.length < 12) {
-      setFeedback(
-        "error",
-        "Enter a provisioned workspace token (minimum 12 characters) or select Load Demo Workspace Session."
-      );
-      tokenInput.focus();
-      return;
-    }
-
-    if (token === "DEMO-SANDBOX-TOKEN-01") {
-      setFeedback(
-        "ok",
-        `Sandbox session confirmed for ${email}. Synthetic workspace preview active (read-only demonstration mode).`
-      );
-      return;
-    }
-
-    setFeedback(
-      "error",
-      "This public site does not hold live tenant tokens. Email admin@searchingpie.com with your workspace ID to request API credentials, or load the demo workspace below."
-    );
-  });
+  syncBrief();
 };
 
 const CORRIDOR_DETAILS = {
@@ -642,9 +716,39 @@ const CORRIDOR_DETAILS = {
   syd: "SYD · Sydney Kingsford Smith -> AU GST import declaration formatting, multi-warehouse inventory parity checks, and parcel exception alerts.",
 };
 
+const CORRIDOR_PLATES = {
+  tyo: {
+    src: "art/yubin-postbox.webp",
+    tag: "HERITAGE DISPATCH PLATE · TYO -> LHR",
+    alt: "Illustrated Japanese red postal pillar box with Pie emblem and airmail parcels",
+  },
+  cgk: {
+    src: "art/jakarta-courier.webp",
+    tag: "ORIGIN DISPATCH PLATE · CGK -> GLOBAL",
+    alt: "Illustrated SearchingPie Jakarta courier carrying cross-border kraft parcel",
+  },
+  lhr: {
+    src: "art/london-dispatch.webp",
+    tag: "UK CLEARINGHOUSE PLATE · LHR -> EU/UK",
+    alt: "Illustrated London royal guard wearing a gold P emblem beside a classic red UK telephone box",
+  },
+  jfk: {
+    src: "art/liberty-dispatch.webp",
+    tag: "NORTH AMERICA PLATE · JFK -> US/CA",
+    alt: "Illustrated Liberty Pie holding an amber torch and kraft customs ledger",
+  },
+  syd: {
+    src: "art/maritime-dispatch.webp",
+    tag: "APAC MARITIME PLATE · SYD -> AU/NZ",
+    alt: "Illustrated maritime courier in navy-and-vermilion uniform with cross-border lifebuoy",
+  },
+};
+
 const initCorridorTags = () => {
   const buttons = Array.from(document.querySelectorAll("[data-corridor-tag]"));
   const readout = document.getElementById("corridor-readout");
+  const plateImg = document.getElementById("provenance-plate-img");
+  const plateTag = document.getElementById("provenance-plate-tag");
   if (!buttons.length || !readout) return;
 
   buttons.forEach((btn) => {
@@ -656,6 +760,22 @@ const initCorridorTags = () => {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false")
       );
       triggerFlap(readout, detail);
+
+      const plate = CORRIDOR_PLATES[code];
+      if (plate && plateImg && plateImg.getAttribute("src") !== plate.src) {
+        if (plateTag) plateTag.textContent = plate.tag;
+        if (REDUCED_MOTION) {
+          plateImg.setAttribute("src", plate.src);
+          plateImg.setAttribute("alt", plate.alt);
+        } else {
+          plateImg.classList.add("is-plate-swapping");
+          window.setTimeout(() => {
+            plateImg.onload = () => plateImg.classList.remove("is-plate-swapping");
+            plateImg.setAttribute("src", plate.src);
+            plateImg.setAttribute("alt", plate.alt);
+          }, 140);
+        }
+      }
     });
   });
 };
@@ -663,9 +783,11 @@ const initCorridorTags = () => {
 const ACTIVE_ROUTES = [
   { href: "/", label: "/ · Concourse Overview" },
   { href: "/#console", label: "/#console · Operations Console" },
+  { href: "/#corridors", label: "/#corridors · 3D Corridor Map" },
   { href: "/#provenance", label: "/#provenance · Provenance Ledger" },
   { href: "/#architecture", label: "/#architecture · System Architecture" },
-  { href: "/#tariff", label: "/#tariff · Commercial Tariff" },
+  { href: "/#tariff", label: "/#tariff · Startup Pricing" },
+  { href: "/#trial", label: "/#trial · 14-Day Free Trial" },
   { href: "/privacy.html", label: "/privacy.html · Privacy Policy" },
   { href: "/terms.html", label: "/terms.html · Terms of Service" },
 ];
@@ -701,8 +823,9 @@ initTabs();
 initClassificationSweep();
 initVoiceLanguageSwitcher();
 initSyncProbe();
+initCorridorGlobe();
 initCorridorTags();
 initArchitectureExplorer();
 initCurrencyToggle();
-initPortalDrawer();
+initContactDrawer();
 initNotFoundReroute();
