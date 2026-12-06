@@ -298,7 +298,14 @@ const initVoiceLanguageSwitcher = () => {
       const h = Math.round(mag * (height - 8));
       const x = i * (barWidth + gap);
       const y = Math.round((height - h) / 2);
-      ctx.fillStyle = active ? "#F2B705" : "#253347";
+      if (active) {
+        const grad = ctx.createLinearGradient(0, y, 0, y + h);
+        grad.addColorStop(0, "#F2B705");
+        grad.addColorStop(1, "#0D6B52");
+        ctx.fillStyle = grad;
+      } else {
+        ctx.fillStyle = "#253347";
+      }
       ctx.fillRect(x, y, barWidth, h);
     }
   };
@@ -623,12 +630,75 @@ const initPortalDrawer = () => {
   });
 };
 
+const CORRIDOR_DETAILS = {
+  tyo: "TYO · Tokyo Haneda -> Supplier purchase parsing (japan_orders.py), JA-to-EN SKU translation, and 6-digit WCO HS manifest staging.",
+  cgk: "CGK · Jakarta Soekarno-Hatta -> @piebot WhatsApp and Telegram routing, Shopee stock-drift checks (truth_checks.py), and Kurasi shipping PnL.",
+  lhr: "LHR · London Heathrow -> SEARCHINGPIE LTD (UK CRN 16206508) destination hub, DHL Express UK SW1 clearance, and Sonetel rollout lane.",
+  jfk: "JFK · New York -> USD commercial invoice valuation, US customs HS code validation, and carrier parcel tracking correlation.",
+  syd: "SYD · Sydney Kingsford Smith -> AU GST import declaration formatting, multi-warehouse inventory parity checks, and parcel exception alerts.",
+};
+
+const initCorridorTags = () => {
+  const buttons = Array.from(document.querySelectorAll("[data-corridor-tag]"));
+  const readout = document.getElementById("corridor-readout");
+  if (!buttons.length || !readout) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const code = btn.getAttribute("data-corridor-tag");
+      const detail = CORRIDOR_DETAILS[code];
+      if (!detail) return;
+      buttons.forEach((b) =>
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false")
+      );
+      triggerFlap(readout, detail);
+    });
+  });
+};
+
+const ACTIVE_ROUTES = [
+  { href: "index.html", label: "index.html · Concourse Overview" },
+  { href: "index.html#console", label: "index.html#console · Operations Console" },
+  { href: "index.html#provenance", label: "index.html#provenance · Provenance Ledger" },
+  { href: "index.html#architecture", label: "index.html#architecture · System Architecture" },
+  { href: "index.html#tariff", label: "index.html#tariff · Commercial Tariff" },
+  { href: "privacy.html", label: "privacy.html · Privacy Policy" },
+  { href: "terms.html", label: "terms.html · Terms of Service" },
+];
+
+const initNotFoundReroute = () => {
+  const pathEl = document.getElementById("missing-path-readout");
+  if (pathEl && typeof window !== "undefined") {
+    const rawPath = window.location.pathname || "/unknown-waybill";
+    pathEl.textContent = rawPath.slice(0, 96);
+  }
+
+  const scanBtn = document.getElementById("reroute-scan-btn");
+  const targetEl = document.getElementById("reroute-target");
+  const linkEl = document.getElementById("reroute-link");
+  const statusEl = document.getElementById("reroute-status");
+  if (!scanBtn || !targetEl || !linkEl) return;
+
+  let index = 0;
+  scanBtn.addEventListener("click", () => {
+    index = (index + 1) % ACTIVE_ROUTES.length;
+    const nextRoute = ACTIVE_ROUTES[index];
+    linkEl.setAttribute("href", nextRoute.href);
+    triggerFlap(targetEl, nextRoute.label);
+    if (statusEl) {
+      triggerFlap(statusEl, "ROUTE MATCHED");
+    }
+  });
+};
+
 initClocks();
 initHeroSpotlight();
 initTabs();
 initClassificationSweep();
 initVoiceLanguageSwitcher();
 initSyncProbe();
+initCorridorTags();
 initArchitectureExplorer();
 initCurrencyToggle();
 initPortalDrawer();
+initNotFoundReroute();

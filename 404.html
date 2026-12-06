@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waybill Not Found | SearchingPie (SEARCHINGPIE LTD)</title>
+  <meta name="description" content="Requested route not matched in the active SearchingPie cross-border operations manifest (SEARCHINGPIE LTD, UK CRN 16206508).">
+  <meta name="theme-color" content="#0B1017">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="art/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="behaviour.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="sp-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="10.5" cy="10.5" r="7"/>
+      <path d="M15.8 15.8L20.5 20.5"/>
+      <path d="M7.5 11.2L13.6 8.2L11.2 13.8L9.8 11.6Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="sp-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="sp-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9h14l-3-3M20 15H6l3 3"/>
+    </symbol>
+    <symbol id="sp-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 5h5v5M10 14L19 5M19 13v6H5V5h6"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Skip to waybill recovery</a>
+
+  <header class="dispatch-bar">
+    <div class="container dispatch-bar-inner">
+      <div class="brand-cluster">
+        <a class="wordmark-plate" href="index.html" aria-label="SearchingPie home, CRN 16206508">
+          <svg class="icon" aria-hidden="true"><use href="#sp-mark"></use></svg>
+          <span>SEARCHINGPIE</span>
+          <span class="wordmark-crn">CRN 16206508</span>
+        </a>
+        <div class="concourse-clocks" aria-hidden="true">
+          <span>TYO <strong id="clock-tyo" class="mono">--:--</strong></span>
+          <span>LHR <strong id="clock-lhr" class="mono">--:--</strong></span>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html#console">Operations Console</a></li>
+          <li><a class="nav-link" href="index.html#architecture">Architecture</a></li>
+          <li><a class="nav-link" href="index.html#tariff">Tariff</a></li>
+          <li><a class="nav-link" href="index.html#directorate">Directorate</a></li>
+        </ul>
+        <a class="btn-nav-portal" href="index.html">
+          <span>Return to Concourse</span>
+          <svg class="icon" aria-hidden="true"><use href="#sp-arrow-right"></use></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="concourse-hero notfound-hero" aria-labelledby="notfound-heading">
+      <div class="hero-spotlight" aria-hidden="true"></div>
+      <div class="container concourse-inner">
+        <div class="flap-ribbon" role="region" aria-label="Missing route diagnostic board">
+          <div class="flap-cell">
+            <span class="flap-label">HTTP STATUS</span>
+            <span class="flap-value flap-value--alert mono">404 NOT FOUND</span>
+          </div>
+          <div class="flap-cell">
+            <span class="flap-label">MANIFEST</span>
+            <span class="flap-value mono">UNROUTED WAYBILL</span>
+          </div>
+          <div class="flap-cell">
+            <span class="flap-label">CORRIDOR</span>
+            <span class="flap-value mono">TYO -&gt; LHR</span>
+          </div>
+          <div class="flap-cell">
+            <span class="flap-label">RECOVERY</span>
+            <span id="reroute-status" class="flap-value flap-value--signal mono">READY TO REROUTE</span>
+          </div>
+        </div>
+
+        <div class="notfound-grid">
+          <div class="notfound-copy">
+            <h1 id="notfound-heading">Waybill Not Found in Active Manifest</h1>
+            <p class="lead">
+              The document path or manifest route you requested is not present on searchingpie.com. Select an active corridor destination below or return to the Operations Console.
+            </p>
+
+            <div class="notfound-trace">
+              <div class="trace-row">
+                <span class="trace-label mono">REQUESTED PATH</span>
+                <code id="missing-path-readout" class="trace-path mono">/unknown-waybill</code>
+              </div>
+              <div class="trace-row">
+                <span class="trace-label mono">ACTIVE TARGET</span>
+                <a id="reroute-link" class="trace-target-link mono" href="index.html">
+                  <span id="reroute-target">index.html · Concourse Overview</span>
+                  <svg class="icon" aria-hidden="true"><use href="#sp-arrow-right"></use></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn-primary" href="index.html">
+                <span>Return to Concourse</span>
+                <svg class="icon" aria-hidden="true"><use href="#sp-arrow-right"></use></svg>
+              </a>
+              <button type="button" id="reroute-scan-btn" class="btn-ghost-dark">
+                <svg class="icon" aria-hidden="true"><use href="#sp-sync"></use></svg>
+                <span>Scan Active Routes</span>
+              </button>
+              <a class="btn-secondary-dark notfound-contact" href="mailto:admin@searchingpie.com?subject=SearchingPie%20Route%20Inquiry">
+                <span>Contact Operations Desk</span>
+              </a>
+            </div>
+
+            <nav class="notfound-quicknav" aria-label="Active destination routes">
+              <a href="index.html#console">Operations Console</a>
+              <a href="index.html#provenance">Provenance Ledger</a>
+              <a href="index.html#architecture">System Architecture</a>
+              <a href="index.html#tariff">Commercial Tariff</a>
+              <a href="privacy.html">Privacy Policy</a>
+              <a href="terms.html">Terms of Service</a>
+            </nav>
+          </div>
+
+          <aside class="notfound-art-plate" aria-label="Parcel inspection reticle">
+            <div class="notfound-plate-head">
+              <span class="mono">WAYBILL QUERY · 404</span>
+              <span class="badge-amber">RECOVERY DESK</span>
+            </div>
+            <div class="notfound-stage">
+              <div class="reticle-ring" aria-hidden="true"></div>
+              <img class="notfound-inspector-img" src="art/searchingpie-inspector.webp" alt="SearchingPie mascot peering through a magnifying glass to inspect a missing parcel route" width="335" height="560">
+              <div class="notfound-mini-parcel" aria-hidden="true">
+                <img src="art/parcel-nocturne.webp" alt="" width="481" height="560">
+              </div>
+            </div>
+            <p class="notfound-caption mono">
+              SEARCHINGPIE LTD (UK CRN 16206508) · LONDON REGISTERED DESK
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-row">
+        <div class="footer-medallion" aria-hidden="true">
+          <img src="art/medallion-112.png" alt="" width="112" height="112">
+        </div>
+        <p class="footer-statutory">
+          © 2025–2026 SEARCHINGPIE LTD. Registered in England &amp; Wales (Company No. 16206508). Registered Office: 24-26 Arcadia Avenue, Finchley, London, N3 2JU, United Kingdom. Contact: admin@searchingpie.com
+        </p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="https://find-and-update.company-information.service.gov.uk/company/16206508" target="_blank" rel="noopener noreferrer">Companies House CRN 16206508</a></li>
+        <li><a href="https://www.linkedin.com/company/searchingpie/" target="_blank" rel="noopener noreferrer">LinkedIn (SearchingPie Ltd)</a></li>
+        <li><a href="https://github.com/searchingpie" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="mailto:admin@searchingpie.com">admin@searchingpie.com</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
