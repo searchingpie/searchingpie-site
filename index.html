@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SearchingPie | Agentic Operations OS for Cross-Border Commerce (SEARCHINGPIE LTD)</title>
+  <title>SearchingPie | AI Operations Software for Cross-Border Commerce (SEARCHINGPIE LTD)</title>
   <meta name="description" content="SEARCHINGPIE LTD (UK CRN 16206508) builds B2B customs classification, multilingual merchant voice and chat triage, and multi-ERP stock reconciliation software.">
   <meta name="theme-color" content="#0B1017">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="art/favicon-64.png" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="app.css">
-  <script type="module" src="behaviour.js"></script>
+  <link rel="stylesheet" href="tokens.css?v=20261206b">
+  <link rel="stylesheet" href="app.css?v=20261206b">
+  <script type="module" src="behaviour.js?v=20261206b"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -74,16 +74,16 @@
 
       <nav class="nav-group" aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a class="nav-link" href="#console">Operations Console</a></li>
+          <li><a class="nav-link" href="#console"><span><span class="hide-sm">Operations </span>Console</span></a></li>
           <li><a class="nav-link" href="#architecture">Architecture</a></li>
           <li><a class="nav-link" href="#tariff">Tariff</a></li>
           <li><a class="nav-link" href="#directorate">Directorate</a></li>
         </ul>
-        <button type="button" class="btn-nav-portal" data-open-portal>
-          <svg class="icon" aria-hidden="true"><use href="#sp-lock"></use></svg>
-          <span>Operator Portal Sign In</span>
-        </button>
       </nav>
+      <button type="button" class="btn-nav-portal" data-open-portal>
+        <svg class="icon" aria-hidden="true"><use href="#sp-lock"></use></svg>
+        <span><span class="hide-sm">Operator </span>Portal<span class="hide-sm"> Sign In</span></span>
+      </button>
     </div>
   </header>
 
@@ -113,7 +113,6 @@
 
           <circle class="radar-ping radar-ping--slow" cx="620" cy="220" r="12" fill="none" stroke="#6B7E96" stroke-opacity="0.5"/>
           <circle cx="620" cy="220" r="4" fill="#F8FAFC"/>
-          <text class="map-iata" x="620" y="198" text-anchor="middle">LHR · LON</text>
 
           <circle cx="990" cy="610" r="3.5" fill="#F2B705"/>
           <circle cx="170" cy="290" r="3.5" fill="#C2D0E0"/>
@@ -142,12 +141,12 @@
 
         <div class="hero-grid">
           <div class="hero-copy">
-            <h1 id="hero-heading">SearchingPie: Agentic Operations OS for Cross-Border Commerce</h1>
+            <h1 id="hero-heading">AI Operations Software for <span class="nowrap">Cross-Border</span> Commerce</h1>
             <p class="lead">
-              SEARCHINGPIE LTD builds B2B customs classification, multilingual merchant support, and multi-ERP stock reconciliation software for merchants and freight coordinators across Japan, Indonesia, the US, UK, Canada, and Australia.
+              We build B2B software that classifies 6-digit WCO customs manifests, routes multilingual merchant support, and catches ERP stock drift for teams shipping between Japan, Indonesia, the UK, US, Canada, and Australia.
             </p>
             <div class="entity-proof">
-              <strong>SEARCHINGPIE LTD</strong> (England &amp; Wales CRN 16206508, Incorporated 2025-01-24). Spin-out forged from 2+ years (2024–2026) of live cross-border operations on Tokopie.
+              <strong>SEARCHINGPIE LTD</strong> (England &amp; Wales CRN 16206508, incorporated 2025-01-24). Spun out of two years of live cross-border operations running Tokopie (2024 to 2026).
             </div>
             <div class="hero-actions">
               <a class="btn-primary" href="mailto:admin@searchingpie.com?subject=SearchingPie%20B2B%20API%20Evaluation%20Request">
@@ -221,28 +220,32 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td>JP-1042 / 携帯用ハンドケア保湿バーム</td>
-                      <td class="hs-cell">Travel Botanical Hand Balm, 30g</td>
-                      <td class="hs-cell mono hs-flap" data-hs-target="3304.99">3304.99</td>
-                      <td class="num">2,400 JPY / $16.00</td>
+                      <td data-label="Supplier SKU">JP-1042 / 携帯用ハンドケア保湿バーム</td>
+                      <td class="hs-cell" data-label="English CIPL">Travel Botanical Hand Balm, 30g</td>
+                      <td class="hs-cell mono hs-flap" data-hs-target="3304.99" data-label="6-digit WCO HS">3304.99</td>
+                      <td class="num" data-label="Declared">2,400 JPY / $16.00</td>
                     </tr>
                     <tr>
-                      <td>JP-2088 / USB-C PD 急速充電器 30W</td>
-                      <td class="hs-cell">USB-C Power Adapter Module, 30W</td>
-                      <td class="hs-cell mono hs-flap" data-hs-target="8517.62">8517.62</td>
-                      <td class="num">3,900 JPY / $26.00</td>
+                      <td data-label="Supplier SKU">JP-2088 / USB-C PD 急速充電器 30W</td>
+                      <td class="hs-cell" data-label="English CIPL">USB-C Power Adapter Module, 30W</td>
+                      <td class="hs-cell mono hs-flap" data-hs-target="8517.62" data-label="6-digit WCO HS">8517.62</td>
+                      <td class="num" data-label="Declared">3,900 JPY / $26.00</td>
                     </tr>
                     <tr>
-                      <td>JP-3115 / コットン混紡ツイル作業ジャケット</td>
-                      <td class="hs-cell">Cotton Twill Merchant Work Jacket</td>
-                      <td class="hs-cell mono hs-flap" data-hs-target="6204.43">6204.43</td>
-                      <td class="num">7,800 JPY / $52.00</td>
+                      <td data-label="Supplier SKU">JP-3115 / コットン混紡ツイル作業ジャケット</td>
+                      <td class="hs-cell" data-label="English CIPL">Cotton Twill Merchant Work Jacket</td>
+                      <td class="hs-cell mono hs-flap" data-hs-target="6204.43" data-label="6-digit WCO HS">6204.43</td>
+                      <td class="num" data-label="Declared">7,800 JPY / $52.00</td>
                     </tr>
                   </tbody>
                 </table>
+                <div class="manifest-stage-bar mono">
+                  <span>3 LINES STAGED · WCO HS 2022 · TYO -&gt; LHR</span>
+                  <span class="stage-status" id="stage-status">AWAITING SWEEP</span>
+                </div>
               </div>
               <p class="panel-footnote" id="sweep-readout" aria-live="polite">
-                Ready: Click Run WCO Classification Sweep to preview 6-digit WCO HS matching across sample Japanese manifest lines.
+                Sample Japanese purchase lines staged. Run the sweep to match each SKU to its 6-digit WCO HS code.
               </p>
             </div>
 
@@ -259,15 +262,15 @@
                 <div class="voice-exchange">
                   <div class="voice-row">
                     <span class="voice-tag voice-tag--live">LIVE CHAT</span>
-                    <p id="voice-query-text">Merchant Support Inquiry (English): Order #SYN-8841 cleared customs in London two days ago, has DHL issued the final delivery scan?</p>
+                    <p id="voice-query-text">Order #SYN-8841 cleared London customs two days ago. Has DHL scanned it out for final delivery?</p>
                   </div>
                   <div class="voice-row">
                     <span class="voice-tag voice-tag--live">@PIEBOT</span>
-                    <p id="voice-reply-text">@piebot WebChat Reply (Live Production): Tracking CC410299104ID was matched to DHL Express waybill 7710948210 via dhl_waybill.py and confirmed out for morning delivery in London SW1.</p>
+                    <p id="voice-reply-text">Matched tracking CC410299104ID to DHL Express waybill 7710948210 via dhl_waybill.py. Confirmed out for morning delivery in London SW1.</p>
                   </div>
                   <div class="voice-row voice-row--rollout">
                     <span class="voice-tag voice-tag--rollout">ROLLOUT</span>
-                    <p id="voice-rollout-text">UK Sonetel + ElevenLabs / Deepgram / Cartesia Voice Callback (Grant-Funded Rollout Preview): Automated adult B2B merchant voice callback reads confirmed DHL waybill window and provides direct carrier exception transfer.</p>
+                    <p id="voice-rollout-text">Planned UK Sonetel voice callback (ElevenLabs, Deepgram, Cartesia) reads the confirmed DHL delivery window aloud and transfers carrier exceptions directly to ops.</p>
                   </div>
                 </div>
                 <div class="voice-audio-dock">
@@ -302,14 +305,14 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td>Shopify &lt;-&gt; Shopee SKU Parity</td>
-                      <td class="mono" id="sync-probe-cell-1">truth_checks.py read-only (BigSeller pushes)</td>
-                      <td>Ephemeral E2B / Daytona ERP sandboxes</td>
+                      <td data-label="Check Target">Shopify &lt;-&gt; Shopee SKU Parity</td>
+                      <td class="mono" id="sync-probe-cell-1" data-label="Production Guard">truth_checks.py read-only (BigSeller pushes)</td>
+                      <td data-label="Next Stage">Ephemeral E2B / Daytona ERP sandboxes</td>
                     </tr>
                     <tr>
-                      <td>Worker Repair &amp; Verification</td>
-                      <td class="mono" id="sync-probe-cell-2">tokopie_autoheal.py git worktree isolation</td>
-                      <td>ClickHouse + Hex + PostHog OLAP pipeline</td>
+                      <td data-label="Check Target">Worker Repair &amp; Verification</td>
+                      <td class="mono" id="sync-probe-cell-2" data-label="Production Guard">tokopie_autoheal.py git worktree isolation</td>
+                      <td data-label="Next Stage">ClickHouse + Hex + PostHog OLAP pipeline</td>
                     </tr>
                   </tbody>
                 </table>
@@ -330,7 +333,7 @@
         <div class="section-head">
           <h2 id="provenance-heading">Production Provenance Ledger (2024–2026)</h2>
           <p>
-            SearchingPie began in 2024 as the internal cross-border operations engine behind flagship merchant network Tokopie, then spun out in London on 2025-01-24 as SEARCHINGPIE LTD (CRN 16206508) to deliver B2B automation APIs and SaaS workflows.
+            SearchingPie started in 2024 as the internal ops stack running Tokopie's cross-border shipments. On 2025-01-24 we incorporated SEARCHINGPIE LTD (CRN 16206508) in London to package those customs, chat, and stock tools for outside B2B merchants.
           </p>
         </div>
 
@@ -392,7 +395,7 @@
                     <h3>Internal AI R&amp;D Engine (Tokopie Proving Ground)</h3>
                     <span class="pill-live mono">LIVE PROVING GROUND</span>
                   </div>
-                  <p>Built across 10,000+ active SKUs and 10,000+ customer order workflows spanning Japan, Indonesia, the US, UK, Canada, and Australia trade corridors.</p>
+                  <p>Tested daily on Tokopie across 10,000+ live SKUs and 10,000+ fulfilled cross-border orders, automating Japanese supplier parsing, customs invoices, and buyer support.</p>
                 </div>
               </li>
 
@@ -404,7 +407,7 @@
                     <h3>SEARCHINGPIE LTD Spin-Out (London, UK)</h3>
                     <span class="pill-navy mono">ACTIVE REGISTRY</span>
                   </div>
-                  <p>Incorporated in England &amp; Wales (CRN 16206508); Registered Office at 24-26 Arcadia Avenue, Finchley, London, N3 2JU; primary domain searchingpie.com.</p>
+                  <p>Incorporated in England &amp; Wales under CRN 16206508 with our registered office at 24-26 Arcadia Avenue, Finchley, London, N3 2JU, operating at searchingpie.com.</p>
                 </div>
               </li>
 
@@ -416,7 +419,7 @@
                     <h3>B2B SaaS Packaging &amp; Multi-Cloud Grant Rollout</h3>
                     <span class="pill-rollout mono">ACTIVE + ROLLOUT</span>
                   </div>
-                  <p>Packaging production customs, multilingual chat, and drift-reconciliation pipelines while scaling voice callbacks, isolated browser sandboxes, and OLAP PnL storage onto startup grants.</p>
+                  <p>Opening our customs, chat, and stock-drift pipelines to external B2B accounts, while using cloud and voice startup grants to roll out phone callbacks, isolated ERP sandboxes, and ClickHouse margin analytics.</p>
                 </div>
               </li>
             </ol>
@@ -447,19 +450,19 @@
               <ol class="schematic-nodes">
                 <li class="schematic-node is-current" data-arch-nav="mod-customs">
                   <a href="#mod-customs">
-                    <span class="node-code mono">01</span>
+                    <span class="node-code mono">HS6</span>
                     <span class="node-label">PieCustoms &amp; Freight AI</span>
                   </a>
                 </li>
                 <li class="schematic-node" data-arch-nav="mod-voice">
                   <a href="#mod-voice">
-                    <span class="node-code mono">02</span>
+                    <span class="node-code mono">VOX</span>
                     <span class="node-label">PieAgent &amp; Voice Mesh</span>
                   </a>
                 </li>
                 <li class="schematic-node" data-arch-nav="mod-sync">
                   <a href="#mod-sync">
-                    <span class="node-code mono">03</span>
+                    <span class="node-code mono">ERP</span>
                     <span class="node-label">PieSync &amp; Margin Engine</span>
                   </a>
                 </li>
@@ -507,7 +510,7 @@
               </div>
             </header>
             <p class="chapter-lead">
-              Multimodal purchase manifest parsing, Japanese-to-English SKU translation, 6-digit WCO HS classification, and automated CIPL workbook generation.
+              Reads Japanese supplier orders, translates SKU lines into English, assigns 6-digit WCO HS codes, and exports ready-to-file CIPL workbooks.
             </p>
             <div class="split-spec">
               <div class="spec-col spec-col--live" data-scope="live">
@@ -538,13 +541,13 @@
               </div>
             </header>
             <p class="chapter-lead">
-              Omnichannel B2B merchant support, marketplace chat escalation, and multilingual customs-exception callbacks across EN, JA, and ID time zones.
+              Routes merchant support across WhatsApp, Telegram, and marketplace chat in English, Japanese, and Indonesian, with automated voice callbacks for customs holds.
             </p>
             <div class="split-spec">
               <div class="spec-col spec-col--live" data-scope="live">
                 <span class="spec-heading mono">LIVE PRODUCTION TODAY</span>
                 <p>
-                  <code>@piebot</code> WhatsApp and Telegram routing (<code>wa-bridge</code>, <code>tg-bridge</code>), <code>shopee_chat_watch.py</code> missed-chat monitoring, Richpanel MCP ticket workflows, and an active ElevenLabs <code>Creator</code> account. Adult B2B merchant and logistics operations scope only.
+                  <code>@piebot</code> WhatsApp and Telegram routing (<code>wa-bridge</code>, <code>tg-bridge</code>), <code>shopee_chat_watch.py</code> missed-chat monitoring, Richpanel MCP ticket workflows, and an active ElevenLabs <code>Creator</code> account. Built strictly for commercial B2B merchant and freight operations.
                 </p>
               </div>
               <div class="spec-col spec-col--rollout" data-scope="rollout">
@@ -561,15 +564,15 @@
             <header class="chapter-head">
               <div class="chapter-title-wrap">
                 <svg class="icon" aria-hidden="true"><use href="#sp-sync"></use></svg>
-                <h3>PieSync Sandbox &amp; Margin Engine</h3>
+                <h3>PieSync &amp; Margin Engine</h3>
               </div>
               <div class="tag-row">
-                <span class="pill-live mono">LIVE DRIFT + AUTO-HEAL</span>
-                <span class="pill-rollout mono">SANDBOX + OLAP ROLLOUT</span>
+                <span class="pill-live mono">LIVE DRIFT GUARD</span>
+                <span class="pill-rollout mono">SANDBOX + OLAP</span>
               </div>
             </header>
             <p class="chapter-lead">
-              Cross-marketplace stock-drift checks, isolated repair automation, shipping PnL tracking, and OLAP unit-economics storage.
+              Catches stock drift between Shopify and Shopee, isolates automated worker fixes in git worktrees, and tracks landed shipping margins.
             </p>
             <div class="split-spec">
               <div class="spec-col spec-col--live" data-scope="live">
@@ -600,7 +603,7 @@
             <div class="section-head section-head--dark">
               <h2 id="tariff-heading">Commercial Tariff &amp; Licensing Schedule</h2>
               <p>
-                Published B2B SaaS licensing for cross-border merchants, freight forwarders, and customs operations teams.
+                Monthly B2B plans for cross-border merchants, freight forwarders, and customs ops teams.
               </p>
             </div>
 
@@ -610,14 +613,15 @@
                 <button type="button" class="currency-btn" data-currency="GBP" aria-pressed="false">GBP (£)</button>
               </div>
               <p class="tariff-note" id="tariff-currency-note" aria-live="polite">
-                Canonical USD billing rates displayed ($79/mo Growth, $249/mo Scale). Switch to GBP for UK board budgeting reference.
+                Plans bill in USD ($79/mo Growth, $249/mo Scale). Switch to GBP for indicative UK budgeting.
               </p>
             </div>
           </div>
 
           <aside class="parcel-crest" aria-label="London UK corridor licensing illustration">
-            <div class="parcel-orbit" aria-hidden="true"></div>
-            <img class="parcel-crest-img" src="art/london-dispatch.webp" alt="Illustrated London royal guard wearing a gold P emblem beside a classic red UK telephone box" width="413" height="560">
+            <div class="parcel-stamp-stage">
+              <img class="parcel-crest-img" src="art/london-dispatch.webp" alt="Illustrated London royal guard wearing a gold P emblem beside a classic red UK telephone box" width="413" height="560">
+            </div>
             <span class="parcel-crest-tag mono">LONDON UK DESK · USD / GBP SCHEDULE</span>
           </aside>
         </div>
@@ -684,7 +688,7 @@
         <div class="section-head">
           <h2 id="directorate-heading">Founding Directorate &amp; UK Corporate Verification</h2>
           <p>
-            Official leadership, UK Companies House public registration details, and corporate verification contacts for SEARCHINGPIE LTD.
+            Direct contacts for both co-founders and public UK Companies House records for SEARCHINGPIE LTD.
           </p>
         </div>
 
@@ -696,7 +700,7 @@
             </div>
             <p class="founder-role mono">Co-Founder and Managing Director</p>
             <p>
-              Leads cross-border commerce operations, UK corporate governance, international supply chain administration, and customs compliance across Asian, UK, and US shipping lanes.
+              Runs daily cross-border merchant operations, UK company governance, supplier logistics, and customs compliance across Asia, UK, and US shipping lanes.
             </p>
             <p class="founder-verify mono">
               UK Directorate (CRN 16206508) · Corporate verification: admin@searchingpie.com · Company Page: <a href="https://www.linkedin.com/company/searchingpie/" target="_blank" rel="noopener noreferrer">linkedin.com/company/searchingpie</a>
@@ -710,7 +714,7 @@
             </div>
             <p class="founder-role mono">Co-Founder and Head of AI Systems</p>
             <p>
-              Leads agentic LLM architecture, multilingual merchant voice and chat triage, automated multimodal document classification, and autonomous ERP reconciliation software.
+              Builds the LLM document-classification pipelines, multilingual chat and voice triage agents, and isolated ERP reconciliation workers.
             </p>
             <p class="founder-verify mono">
               Engineering &amp; API Lead · Direct corporate contact: admin@searchingpie.com · LinkedIn: <a href="https://www.linkedin.com/in/marcel-yu/" target="_blank" rel="noopener noreferrer">linkedin.com/in/marcel-yu</a> · Company: <a href="https://www.linkedin.com/company/searchingpie/" target="_blank" rel="noopener noreferrer">SearchingPie Ltd</a> · GitHub: <a href="https://github.com/searchingpie" target="_blank" rel="noopener noreferrer">github.com/searchingpie</a>
@@ -769,7 +773,7 @@
     <div class="drawer-header">
       <div class="drawer-title-wrap">
         <div class="drawer-seal" aria-hidden="true">
-          <img src="art/parcel-nocturne.webp" alt="" width="481" height="560">
+          <img src="art/medallion-112.png" alt="" width="112" height="112">
         </div>
         <h2 id="portal-title">Operator Portal Sign In</h2>
       </div>
@@ -779,7 +783,7 @@
     </div>
     <div class="drawer-body">
       <p>
-        Enter your provisioned corporate email and workspace token to open the B2B operations console, or load the synthetic sandbox preview for evaluation.
+        Sign in with your work email and workspace token, or load the read-only demo workspace to test the console.
       </p>
       <form id="portal-auth-form" novalidate>
         <div class="field-group">

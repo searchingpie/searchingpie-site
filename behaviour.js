@@ -155,6 +155,7 @@ const initClassificationSweep = () => {
   const table = document.getElementById("customs-manifest-table");
   const readout = document.getElementById("sweep-readout");
   const statusEl = document.getElementById("flap-status");
+  const stageStatus = document.getElementById("stage-status");
   if (!sweepBtn || !table || !readout) return;
 
   const hsCells = Array.from(table.querySelectorAll(".hs-flap[data-hs-target]"));
@@ -217,7 +218,10 @@ const initClassificationSweep = () => {
       : "Run WCO Classification Sweep";
     readout.textContent = active
       ? "Sweep complete (synthetic): 3 of 3 SKUs matched to 6-digit WCO HS codes (3304.99, 8517.62, 6204.43) and staged for CIPL export."
-      : "Ready: Click Run WCO Classification Sweep to preview 6-digit WCO HS matching across sample Japanese manifest lines.";
+      : "Sample Japanese purchase lines staged. Run the sweep to match each SKU to its 6-digit WCO HS code.";
+    if (stageStatus) {
+      stageStatus.textContent = active ? "3/3 CLEARED · CIPL READY" : "AWAITING SWEEP";
+    }
     triggerFlap(statusEl, active ? "3/3 WCO CLEARED" : "LIVE PRODUCTION");
 
     if (active) {
@@ -237,31 +241,31 @@ const VOICE_SAMPLES = {
     label: "EN",
     audio: "audio/triage-en.mp3",
     query:
-      "Merchant Support Inquiry (English): Order #SYN-8841 cleared customs in London two days ago, has DHL issued the final delivery scan?",
+      "Order #SYN-8841 cleared London customs two days ago. Has DHL scanned it out for final delivery?",
     reply:
-      "@piebot WebChat Reply (Live Production): Tracking CC410299104ID was matched to DHL Express waybill 7710948210 via dhl_waybill.py and confirmed out for morning delivery in London SW1.",
+      "Matched tracking CC410299104ID to DHL Express waybill 7710948210 via dhl_waybill.py. Confirmed out for morning delivery in London SW1.",
     rollout:
-      "UK Sonetel + ElevenLabs / Deepgram / Cartesia Voice Callback (Grant-Funded Rollout Preview): Automated adult B2B merchant voice callback reads confirmed DHL waybill window and provides direct carrier exception transfer.",
+      "Planned UK Sonetel voice callback (ElevenLabs, Deepgram, Cartesia) reads the confirmed DHL delivery window aloud and transfers carrier exceptions directly to ops.",
   },
   ja: {
     label: "JA",
     audio: "audio/triage-ja.mp3",
     query:
-      "Merchant Support Inquiry (Japanese): 注文番号 #SYN-8841 の通関書類（CIPL）とDHL追跡番号を確認したいです。",
+      "注文番号 #SYN-8841 の通関書類（CIPL）とDHL追跡番号を確認したいです。",
     reply:
-      "@piebot WebChat Reply (Live Production): 注文 #SYN-8841 の6桁HSコード付きCIPLは作成済みです。DHL送り状番号 7710948210 は現在ロンドン市内で配達中として照合されています。",
+      "注文 #SYN-8841 の6桁HSコード付きCIPLは作成済みです。DHL送り状番号 7710948210 は現在ロンドン市内で配達中として照合されています。",
     rollout:
-      "UK Sonetel + ElevenLabs / Deepgram / Cartesia Voice Callback (Grant-Funded Rollout Preview): Low-latency multilingual audio confirmation summarizes supplier SKU translation and customs clearance status for freight coordinators.",
+      "UK Sonetel + ElevenLabs / Deepgram / Cartesia の音声コールバックで、仕入先SKU翻訳と通関完了ステータスを担当者へ直接案内します。",
   },
   id: {
     label: "ID",
     audio: "audio/triage-id.mp3",
     query:
-      "Merchant Support Inquiry (Bahasa Indonesia): Paket #SYN-8841 status posisinya di mana dan apakah dokumen HS code sudah lolos?",
+      "Paket #SYN-8841 status posisinya di mana dan apakah dokumen HS code sudah lolos?",
     reply:
-      "@piebot WebChat Reply (Live Production): Dokumen CIPL dengan klasifikasi WCO 6-digit sudah valid. Resi POS CC410299104ID terhubung ke resi DHL 7710948210 dan sedang dalam pengantaran akhir.",
+      "Dokumen CIPL dengan klasifikasi WCO 6-digit sudah valid. Resi POS CC410299104ID terhubung ke resi DHL 7710948210 dan sedang dalam pengantaran akhir.",
     rollout:
-      "UK Sonetel + ElevenLabs / Deepgram / Cartesia Voice Callback (Grant-Funded Rollout Preview): Proactive Indonesian merchant update confirms customs release without requiring manual staff lookup.",
+      "Panggilan suara otomatis (UK Sonetel + ElevenLabs / Deepgram / Cartesia) mengonfirmasi rilis bea cukai tanpa pemeriksaan manual.",
   },
 };
 
@@ -304,7 +308,7 @@ const initVoiceLanguageSwitcher = () => {
         grad.addColorStop(1, "#0D6B52");
         ctx.fillStyle = grad;
       } else {
-        ctx.fillStyle = "#253347";
+        ctx.fillStyle = "#435770";
       }
       ctx.fillRect(x, y, barWidth, h);
     }
@@ -519,12 +523,12 @@ const initCurrencyToggle = () => {
         triggerFlap(growthPrice, "£62/mo");
         triggerFlap(scalePrice, "£196/mo");
         noteEl.textContent =
-          "Indicative GBP equivalent displayed (£62/mo Growth, £196/mo Scale). Canonical billing schedule is USD ($79/mo and $249/mo).";
+          "Indicative GBP equivalents shown (£62/mo Growth, £196/mo Scale). Plans bill in USD ($79/mo and $249/mo).";
       } else {
         triggerFlap(growthPrice, "$79/mo");
         triggerFlap(scalePrice, "$249/mo");
         noteEl.textContent =
-          "Canonical USD billing rates displayed ($79/mo Growth, $249/mo Scale). Switch to GBP for UK board budgeting reference.";
+          "Plans bill in USD ($79/mo Growth, $249/mo Scale). Switch to GBP for indicative UK budgeting.";
       }
     });
   });
@@ -625,7 +629,7 @@ const initPortalDrawer = () => {
 
     setFeedback(
       "error",
-      "Static verification mode: no live tenant token store is attached to this public edge origin. Email admin@searchingpie.com with your workspace ID to request provisioned API access."
+      "This public site does not hold live tenant tokens. Email admin@searchingpie.com with your workspace ID to request API credentials, or load the demo workspace below."
     );
   });
 };
@@ -657,13 +661,13 @@ const initCorridorTags = () => {
 };
 
 const ACTIVE_ROUTES = [
-  { href: "index.html", label: "index.html · Concourse Overview" },
-  { href: "index.html#console", label: "index.html#console · Operations Console" },
-  { href: "index.html#provenance", label: "index.html#provenance · Provenance Ledger" },
-  { href: "index.html#architecture", label: "index.html#architecture · System Architecture" },
-  { href: "index.html#tariff", label: "index.html#tariff · Commercial Tariff" },
-  { href: "privacy.html", label: "privacy.html · Privacy Policy" },
-  { href: "terms.html", label: "terms.html · Terms of Service" },
+  { href: "/", label: "/ · Concourse Overview" },
+  { href: "/#console", label: "/#console · Operations Console" },
+  { href: "/#provenance", label: "/#provenance · Provenance Ledger" },
+  { href: "/#architecture", label: "/#architecture · System Architecture" },
+  { href: "/#tariff", label: "/#tariff · Commercial Tariff" },
+  { href: "/privacy.html", label: "/privacy.html · Privacy Policy" },
+  { href: "/terms.html", label: "/terms.html · Terms of Service" },
 ];
 
 const initNotFoundReroute = () => {
