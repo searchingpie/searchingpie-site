@@ -1584,7 +1584,13 @@ img, svg {
   justify-items: center;
   gap: 10px;
   padding: var(--space-4);
-  background: var(--color-obsidian-2);
+  background-color: var(--color-obsidian-2);
+  background-image: radial-gradient(
+    circle at 50% 42%,
+    rgba(245, 247, 250, 0.16) 0%,
+    rgba(15, 53, 88, 0.28) 46%,
+    rgba(19, 27, 38, 0) 78%
+  );
   border: 1px solid var(--color-obsidian-edge);
   border-radius: var(--radius-plate);
   box-shadow: var(--shadow-console);
@@ -1605,7 +1611,7 @@ img, svg {
 .parcel-crest-img {
   position: relative;
   z-index: 1;
-  width: 136px;
+  width: 148px;
   height: auto;
   animation: parcel-float 5.5s ease-in-out infinite;
   filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.48));
